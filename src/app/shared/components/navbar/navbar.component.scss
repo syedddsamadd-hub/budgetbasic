@@ -135,12 +135,123 @@
   color: #f1f5f9;
 }
 
-/* Hide the hamburger below the desktop breakpoint only (xl = 1280px).
-   An explicit media query is required here because .icon-btn's display
-   overrides Tailwind's xl:hidden. */
-@media (min-width: 1280px) {
+/* Hide the hamburger below the desktop breakpoint only (lg = 1024px).
+   The desktop links + the More dropdown handle lg-and-wider widths; below lg
+   the drawer takes over. An explicit media query is required here because
+   .icon-btn's display overrides Tailwind's lg:hidden. */
+@media (min-width: 1024px) {
   .nav-hamburger {
     display: none;
+  }
+}
+
+/* ---------------- Desktop-link fitting (medium screens) ----------------
+   The fit logic in the component hides overflowing trailing links and the
+   More button with .nav-off. !important is required because the base rule
+   below sets display on the li elements. */
+li.nav-off {
+  display: none !important;
+}
+
+/* ---------------- "More" dropdown ---------------- */
+.nav-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.nav-more-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform 0.2s ease;
+}
+
+[aria-expanded='true'] .nav-more-caret {
+  transform: rotate(180deg);
+}
+
+.nav-more-panel {
+  position: fixed;
+  z-index: 80;
+  min-width: 210px;
+  padding: 0.5rem;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+  /* top / right are set inline by positionMorePanel() when it opens */
+}
+
+.nav-more-panel.nav-more-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+:host-context(body.dark) .nav-more-panel {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.nav-more-item {
+  display: block;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1f2937;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(34, 197, 94, 0.12);
+    color: #166534;
+  }
+}
+
+.nav-more-item-active {
+  background-color: #166534;
+  color: #ffffff;
+
+  &:hover {
+    background-color: #166534;
+    color: #ffffff;
+  }
+}
+
+:host-context(body.dark) .nav-more-item {
+  color: #f1f5f9;
+
+  &:hover {
+    background-color: rgba(34, 197, 94, 0.18);
+    color: #22c55e;
+  }
+}
+
+:host-context(body.dark) .nav-more-item-active {
+  background-color: #22c55e;
+  color: #0f172a;
+
+  &:hover {
+    background-color: #22c55e;
+    color: #0f172a;
   }
 }
 

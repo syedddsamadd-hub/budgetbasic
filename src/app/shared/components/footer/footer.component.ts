@@ -32,6 +32,7 @@ export class FooterComponent {
     { label: '50-30-20 Rule', path: '/budget-rule' },
     { label: 'Savings Goals', path: '/savings-goals' },
     { label: 'Expense Planner', path: '/expense-planner' },
+    { label: 'About Us', path: '/about-us' },
   ];
 
   readonly moreLinks: FooterLink[] = [

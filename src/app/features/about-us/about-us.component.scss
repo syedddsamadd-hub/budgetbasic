@@ -54,6 +54,14 @@
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.14);
   padding: 8px;
+  object-fit: contain;
+}
+
+/* The default .eyebrow is green-on-light; inside the green hero that becomes
+   invisible, so the hero tagline chip is white-on-translucent instead. */
+.about-hero .eyebrow {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
 /* ---------------- Purpose cards ---------------- */

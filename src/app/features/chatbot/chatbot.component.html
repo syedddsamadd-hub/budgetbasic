@@ -82,7 +82,10 @@
     </div>
 
     <!-- Input -->
-    <form class="chat-input-row" (ngSubmit)="send()" novalidate>
+    <!-- ngForm binds Angular's form directive so (ngSubmit) actually fires;
+         without it the browser performs a NATIVE form submit which reloads
+         the whole page and closes the chat panel. -->
+    <form class="chat-input-row" ngForm #chatForm="ngForm" (ngSubmit)="send()" novalidate>
       <label class="sr-only" for="chat-message-input">Type your question</label>
       <input
         #messageInput

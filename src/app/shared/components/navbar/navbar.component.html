@@ -6,21 +6,24 @@
     <!-- Logo -->
     <a routerLink="/" class="flex shrink-0 items-center gap-2" aria-label="BudgetBasics home">
       <img
-        src="assets/images/logo.svg"
+        src="img/3.png"
         alt="BudgetBasics logo"
-        class="h-9 w-9"
+        class="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
         width="36"
         height="36"
       />
       <span class="navbar-brand">BudgetBasics</span>
     </a>
 
-    <!-- Desktop navigation links: with flex-1 + min-w-0 + flex-wrap they never
-         escape the navbar. When space runs out the links wrap INSIDE it, so the
-         page never gets horizontal scroll. -->
-    <ul class="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-x-1 gap-y-0.5 xl:flex">
+    <!-- Desktop navigation links (lg+). Links that do not fit between the logo
+         and the action icons get .nav-off (hidden) and appear inside the
+         "More" dropdown instead, so the row never wraps or overflows. -->
+    <ul
+      #navList
+      class="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-x-1 lg:flex"
+    >
       @for (link of navLinks; track link.path) {
-        <li class="flex-shrink-0">
+        <li data-nav-link class="flex-shrink-0">
           <a
             class="nav-link"
             [routerLink]="link.path"
@@ -31,12 +34,40 @@
           </a>
         </li>
       }
+      <li data-nav-more class="relative flex-shrink-0">
+        <button
+          #moreButton
+          type="button"
+          class="nav-link nav-more-toggle"
+          (click)="toggleMore($event)"
+          [attr.aria-expanded]="isMoreOpen()"
+          aria-haspopup="true"
+          aria-label="More navigation pages"
+        >
+          More
+          <span class="nav-more-caret" aria-hidden="true"></span>
+        </button>
+      </li>
     </ul>
 
     <!-- Right side actions -->
     <div class="flex shrink-0 items-center gap-1">
       <a routerLink="/search" class="icon-btn" aria-label="Search learning content" title="Search">
-        <span aria-hidden="true">🔍</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-[18px] w-[18px]"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.2" y2="16.2" />
+        </svg>
       </a>
 
       <app-dark-mode-toggle />
@@ -53,7 +84,7 @@
 
       <button
         type="button"
-        class="icon-btn nav-hamburger xl:hidden"
+        class="icon-btn nav-hamburger lg:hidden"
         (click)="toggleMenu()"
         [attr.aria-expanded]="isMenuOpen"
         aria-controls="mobile-nav-drawer"
@@ -68,6 +99,23 @@
     </div>
   </nav>
 </header>
+
+<!-- More dropdown panel: a sibling of the header (like the mobile drawer)
+     because the header's overflow: hidden + backdrop-filter would clip a
+     dropdown rendered inside it. Positioned in positionMorePanel(). -->
+<div #morePanel class="nav-more-panel" [class.nav-more-open]="isMoreOpen()" data-more-root role="menu">
+  @for (link of overflowLinks(); track link.path) {
+    <a
+      class="nav-more-item"
+      role="menuitem"
+      [routerLink]="link.path"
+      routerLinkActive="nav-more-item-active"
+      [routerLinkActiveOptions]="{ exact: link.path === '/' }"              (click)="isMoreOpen.set(false)"
+    >
+      {{ link.label }}
+    </a>
+  }
+</div>
 
 <!-- Mobile drawer overlay + panel (kept outside the blurred header) -->
 <div class="drawer-overlay" [class.drawer-open]="isMenuOpen" (click)="closeMenu()" aria-hidden="true"></div>

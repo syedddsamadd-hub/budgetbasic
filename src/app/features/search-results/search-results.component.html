@@ -16,7 +16,7 @@
     </header>
 
     <!-- ==================== Search + sort controls ==================== -->
-    <form class="bb-card mt-8" (ngSubmit)="submitSearch()" novalidate>
+    <form class="bb-card mt-8" ngForm (ngSubmit)="submitSearch()" novalidate>
       <div class="grid gap-5 md:grid-cols-[1fr_220px]">
         <div>
           <label class="bb-label" for="searchTerm">Search keyword</label>
