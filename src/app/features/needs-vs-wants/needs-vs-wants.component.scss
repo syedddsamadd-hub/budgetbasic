@@ -1,0 +1,245 @@
+.eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(22, 101, 52, 0.1);
+  padding: 0.25rem 0.8rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+:host-context(body.dark) .eyebrow {
+  background: rgba(34, 197, 94, 0.16);
+  color: #22c55e;
+}
+
+.score-value {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #166534;
+}
+
+:host-context(body.dark) .score-value {
+  color: #22c55e;
+}
+
+/* ---------------- Item cards ---------------- */
+.item-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.item-icon {
+  display: inline-flex;
+  height: 46px;
+  width: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.12);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.choice-btn {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0.5rem 1.1rem;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.choice-need {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  color: #0f766e;
+
+  &:hover:not(:disabled) {
+    background: #10b981;
+    color: #ffffff;
+  }
+}
+
+.choice-want {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  color: #b4730a;
+
+  &:hover:not(:disabled) {
+    background: #f59e0b;
+    color: #ffffff;
+  }
+}
+
+/* Section 10.5 - correct = green flash, wrong = red shake */
+.item-correct {
+  border-color: #10b981;
+}
+
+.item-wrong {
+  border-color: #ef4444;
+}
+
+.feedback {
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.feedback-correct {
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #0f766e;
+  animation: bb-flash-green 0.6s ease-out;
+}
+
+.feedback-wrong {
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  animation: bb-shake 0.4s ease-in-out;
+}
+
+@keyframes bb-flash-green {
+  0% {
+    background: rgba(16, 185, 129, 0.45);
+  }
+  100% {
+    background: rgba(16, 185, 129, 0.12);
+  }
+}
+
+@keyframes bb-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+:host-context(body.dark) .feedback-correct {
+  color: #6ee7b7;
+}
+
+:host-context(body.dark) .feedback-wrong {
+  color: #fca5a5;
+}
+
+/* ---------------- Examples ---------------- */
+.example-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+:host-context(body.dark) .example-item {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+/* ---------------- Decision guide (CSS layout) ---------------- */
+.guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.guide-question {
+  border-radius: 14px;
+  background: #3b82f6;
+  padding: 1.1rem 2rem;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.25);
+}
+
+.guide-question .caption-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.guide-branches {
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  justify-content: space-between;
+  padding-inline: 1rem;
+}
+
+.guide-arrow {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.guide-arrow-yes {
+  color: #10b981;
+}
+
+.guide-arrow-no {
+  color: #ef4444;
+}
+
+.guide-outcomes {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .guide-outcomes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.guide-outcome {
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+:host-context(body.dark) .guide-outcome {
+  background: #1e293b;
+}
+
+.guide-outcome-yes {
+  border: 2px solid #10b981;
+}
+
+.guide-outcome-no {
+  border: 2px solid #ef4444;
+}

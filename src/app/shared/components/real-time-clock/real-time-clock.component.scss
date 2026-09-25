@@ -1,0 +1,29 @@
+.rtc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 13px;
+  color: #f1f5f9;
+}
+
+.rtc-value {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.rtc-date {
+  opacity: 0.85;
+}
+
+.rtc-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .rtc-date {
+    display: none;
+  }
+}

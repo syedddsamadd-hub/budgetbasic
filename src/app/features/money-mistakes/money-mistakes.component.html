@@ -1,0 +1,89 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Money Mistakes</span>
+    </nav>
+
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-3xl" appScrollReveal>
+        <span class="eyebrow">Module</span>
+        <h1 class="h2-section mt-2">Money Mistakes</h1>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          Common mistakes, their realistic student scenarios and corrective actions. Click a card to
+          open the details.
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <button type="button" class="bb-btn-outline" (click)="expandAll()">Expand all</button>
+        <button type="button" class="bb-btn-outline" (click)="collapseAll()">Collapse all</button>
+      </div>
+    </header>
+
+    <div class="mt-8 space-y-4">
+      @for (mistake of mistakes; track mistake.id; let i = $index) {
+        <article
+          class="accordion-card"
+          [class.is-open]="isExpanded(mistake.id)"
+          appScrollReveal
+          [revealDelay]="i * 60"
+        >
+          <h2 class="m-0">
+            <button
+              type="button"
+              class="accordion-trigger"
+              [id]="'mistake-btn-' + mistake.id"
+              [attr.aria-expanded]="isExpanded(mistake.id)"
+              [attr.aria-controls]="'mistake-panel-' + mistake.id"
+              (click)="toggleCard(mistake.id)"
+            >
+              <span class="flex items-center gap-3">
+                <span class="mistake-icon" aria-hidden="true">{{ mistake.icon }}</span>
+                <span>{{ mistake.title }}</span>
+              </span>
+              <span class="accordion-chevron" aria-hidden="true">⌄</span>
+            </button>
+          </h2>
+
+          <div
+            class="accordion-panel"
+            [id]="'mistake-panel-' + mistake.id"
+            role="region"
+            [attr.aria-labelledby]="'mistake-btn-' + mistake.id"
+            [@expandCollapse]="isExpanded(mistake.id) ? 'expanded' : 'collapsed'"
+          >
+            <div class="accordion-body">
+              <p>
+                <strong>Scenario:</strong>
+                <span>{{ mistake.scenario }}</span>
+              </p>
+              <p class="fix-row mt-3">
+                <strong>Corrective action:</strong>
+                <span>{{ mistake.correctiveAction }}</span>
+              </p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (mistakes.length === 0) {
+      <div class="bb-card empty-state mt-8">
+        <p class="text-4xl" aria-hidden="true">📂</p>
+        <p class="body-text mt-3">Loading mistakes...</p>
+      </div>
+    }
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a routerLink="/expense-planner" class="bb-btn-primary">Track expenses now</a>
+      <a routerLink="/budget-rule" class="bb-btn-outline">Plan with 50-30-20</a>
+    </div>
+
+    <p class="educational-note mt-8">
+      <strong>Educational only:</strong> These examples are here for learning - they are not a
+      judgement of anyone's personal financial situation.
+    </p>
+  </div>
+</section>

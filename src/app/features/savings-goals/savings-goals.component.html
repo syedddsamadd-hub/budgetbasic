@@ -1,0 +1,242 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Savings Goals</span>
+    </nav>
+
+    <header class="max-w-3xl">
+      <span class="eyebrow">Calculator</span>
+      <h1 class="h2-section mt-2">Savings Goals</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Enter the goal name, target amount, current savings and monthly contribution - the app will
+        estimate how many months the goal will take.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,440px)_1fr]">
+      <!-- ==================== Form ==================== -->
+      <form class="bb-card" [formGroup]="form" (ngSubmit)="calculateGoal()" novalidate>
+        <h2 class="h3-card">Goal details</h2>
+
+        <div class="mt-5 grid gap-5">
+          <!-- goal name -->
+          <div>
+            <label class="bb-label" for="goalName">
+              Goal name <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="goalName"
+              type="text"
+              class="bb-input"
+              [class.is-invalid]="submitted && goalNameControl.invalid"
+              formControlName="goalName"
+              placeholder="e.g. New laptop"
+              autocomplete="off"
+              [attr.aria-invalid]="submitted && goalNameControl.invalid"
+              aria-describedby="goalName-error"
+            />
+            @if (submitted && goalNameControl.errors) {
+              <p id="goalName-error" class="bb-error" role="alert">
+                @if (goalNameControl.errors['required']) {
+                  Please enter a goal name
+                } @else if (goalNameControl.errors['minlength']) {
+                  Goal name must be at least 2 characters
+                }
+              </p>
+            }
+          </div>
+
+          <!-- target amount -->
+          <div>
+            <label class="bb-label" for="targetAmount">
+              Target amount (Rs) <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="targetAmount"
+              type="number"
+              class="bb-input"
+              [class.is-invalid]="submitted && targetAmountControl.invalid"
+              formControlName="targetAmount"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 60000"
+              [attr.aria-invalid]="submitted && targetAmountControl.invalid"
+              aria-describedby="targetAmount-error"
+            />
+            @if (submitted && targetAmountControl.errors) {
+              <p id="targetAmount-error" class="bb-error" role="alert">
+                @if (targetAmountControl.errors['required']) {
+                  Please enter your target amount
+                } @else if (targetAmountControl.errors['numeric']) {
+                  Please enter numbers only
+                } @else if (targetAmountControl.errors['min']) {
+                  Target amount must be greater than 0
+                }
+              </p>
+            }
+          </div>
+
+          <!-- current savings -->
+          <div>
+            <label class="bb-label" for="currentSavings">
+              Current savings (Rs) <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="currentSavings"
+              type="number"
+              class="bb-input"
+              [class.is-invalid]="submitted && currentSavingsControl.invalid"
+              formControlName="currentSavings"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 10000"
+              [attr.aria-invalid]="submitted && currentSavingsControl.invalid"
+              aria-describedby="currentSavings-error"
+            />
+            @if (submitted && currentSavingsControl.errors) {
+              <p id="currentSavings-error" class="bb-error" role="alert">
+                @if (currentSavingsControl.errors['required']) {
+                  Please enter your current savings (0 if none)
+                } @else if (currentSavingsControl.errors['numeric']) {
+                  Please enter numbers only
+                } @else if (currentSavingsControl.errors['min']) {
+                  Current savings cannot be negative
+                }
+              </p>
+            }
+          </div>
+
+          <!-- monthly contribution -->
+          <div>
+            <label class="bb-label" for="monthlyContribution">
+              Monthly contribution (Rs) <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="monthlyContribution"
+              type="number"
+              class="bb-input"
+              [class.is-invalid]="submitted && monthlyContributionControl.invalid"
+              formControlName="monthlyContribution"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 2500"
+              [attr.aria-invalid]="submitted && monthlyContributionControl.invalid"
+              aria-describedby="monthlyContribution-error monthlyContribution-help"
+            />
+            <p id="monthlyContribution-help" class="caption-text mt-1">
+              Calculations will not run on a zero or empty value.
+            </p>
+            @if (submitted && monthlyContributionControl.errors) {
+              <p id="monthlyContribution-error" class="bb-error" role="alert">
+                @if (monthlyContributionControl.errors['required']) {
+                  Please enter your monthly contribution
+                } @else if (monthlyContributionControl.errors['numeric']) {
+                  Please enter numbers only
+                } @else if (monthlyContributionControl.errors['min']) {
+                  Monthly contribution must be greater than 0
+                }
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="submit" class="bb-btn-primary">Calculate goal</button>
+          <button type="button" class="bb-btn-outline" (click)="reset()">Reset</button>
+        </div>
+      </form>
+
+      <!-- ==================== Result ==================== -->
+      <div>
+        @if (result) {
+          <article class="bb-card" aria-live="polite">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="h3-card">{{ result.goalName }}</h2>
+              @if (result.goalAchieved) {
+                <span class="bb-success-badge">Goal achieved 🎉</span>
+              } @else {
+                <span class="rounded-full bg-secondary/20 px-3 py-1 font-body text-caption font-semibold text-secondary">
+                  In progress
+                </span>
+              }
+            </div>
+
+            <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="stat">
+                <dt class="caption-text">Target amount</dt>
+                <dd class="stat-value">{{ format(result.targetAmount) }}</dd>
+              </div>
+              <div class="stat">
+                <dt class="caption-text">Current savings</dt>
+                <dd class="stat-value">{{ format(result.currentSavings) }}</dd>
+              </div>
+              <div class="stat">
+                <dt class="caption-text">Remaining amount</dt>
+                <dd class="stat-value">{{ format(result.remainingAmount) }}</dd>
+              </div>
+              <div class="stat">
+                <dt class="caption-text">Estimated time</dt>
+                <dd class="stat-value">
+                  @if (result.goalAchieved) {
+                    0 months
+                  } @else {
+                    {{ result.estimatedMonths }}
+                    {{ result.estimatedMonths === 1 ? 'month' : 'months' }}
+                  }
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-8">
+              <div class="flex items-center justify-between">
+                <span class="bb-label mb-0">Progress</span>
+                <span class="font-heading text-[14px] font-semibold text-primary dark:text-primary-light">
+                  {{ result.progressPercent | number: '1.0-1' }}%
+                </span>
+              </div>
+              <div class="bb-progress-track mt-2">
+                <div
+                  class="bb-progress-fill"
+                  [style.width.%]="progressBarWidth"
+                  role="progressbar"
+                  [attr.aria-valuenow]="result.progressPercent"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="result.goalName + ' savings progress'"
+                ></div>
+              </div>
+            </div>
+
+            <p class="mt-6 rounded-input bg-primary-light/10 px-4 py-3 font-body text-[14px] font-medium text-primary dark:bg-primary-light/15 dark:text-primary-light">
+              {{ encouragingTip }}
+            </p>
+
+            <p class="mt-4 font-body text-[14px] text-ink-secondary dark:text-ink-onDark/70">
+              Monthly contribution: <strong>{{ format(result.monthlyContribution) }}</strong> ·
+              Use the <a routerLink="/expense-planner">Expense Planner</a> to see what is left after
+              expenses.
+            </p>
+          </article>
+        } @else {
+          <div class="bb-card result-placeholder">
+            <p class="result-icon-lg" aria-hidden="true">🎯</p>
+            <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+              Fill in the form and press <strong>Calculate goal</strong> - the remaining amount,
+              estimated months and progress bar will appear here.
+            </p>
+          </div>
+        }
+
+<!--        <p class="educational-note mt-6">
+          <strong>Educational estimate:</strong> This calculation is for learning only. It is not a
+          real bank, investment or savings product.
+        </p> -->
+      </div>
+    </div>
+  </div>
+</section>

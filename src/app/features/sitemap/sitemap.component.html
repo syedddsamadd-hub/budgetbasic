@@ -1,0 +1,106 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <!-- Breadcrumb -->
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Sitemap</span>
+    </nav>
+
+    <header class="flex flex-wrap items-end justify-between gap-6" appScrollReveal>
+      <div class="max-w-2xl">
+        <span class="eyebrow">Navigation</span>
+        <h1 class="h2-section mt-2">Sitemap</h1>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          All BudgetBasics pages in one place. Go straight to any page.
+        </p>
+      </div>
+
+      <div class="page-count" aria-label="Total pages in this sitemap">
+        <span class="page-count-number">{{ totalPages }}</span>
+        <span class="page-count-label">pages</span>
+      </div>
+    </header>
+
+    <!-- ==================== Groups ==================== -->
+    <div class="mt-12 space-y-10">
+      @for (group of groups; track group.title; let g = $index) {
+        <section
+          class="sitemap-group"
+          [attr.aria-labelledby]="'sitemap-group-' + g"
+          appScrollReveal
+          [revealDelay]="g * 60"
+        >
+          <header class="sitemap-group-header">
+            <span class="group-icon" aria-hidden="true">{{ group.icon }}</span>
+            <div>
+              <h2 [id]="'sitemap-group-' + g" class="h3-card">{{ group.title }}</h2>
+              <p class="caption-text mt-1">{{ group.description }}</p>
+            </div>
+          </header>
+
+          <ul class="sitemap-list mt-5">
+            @for (page of group.pages; track page.path + page.title) {
+              <li>
+                <a class="sitemap-item" [routerLink]="page.path">
+                  <span class="sitemap-item-icon" aria-hidden="true">{{ page.icon }}</span>
+
+                  <span class="sitemap-item-body">
+                    <span class="sitemap-item-head">
+                      <span class="sitemap-item-title">{{ page.title }}</span>
+                      @if (page.badge) {
+                        <span class="sitemap-badge">{{ page.badge }}</span>
+                      }
+                    </span>
+                    <span class="sitemap-item-desc">{{ page.description }}</span>
+                    <code class="sitemap-path">{{ page.path }}</code>
+                  </span>
+
+                  <span class="sitemap-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    <!-- ==================== Utility routes ==================== -->
+    <section class="mt-12" aria-labelledby="utility-title">
+      <h2 id="utility-title" class="h3-card">Utility routes</h2>
+      <p class="caption-text mt-1">
+        These pages are not part of navigation, but the system uses them.
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <article class="bb-card utility-card">
+          <span class="utility-icon" aria-hidden="true">🚧</span>
+          <div>
+            <h3 class="utility-title">Page Not Found (404)</h3>
+            <code class="sitemap-path">**</code>
+            <p class="caption-text mt-1">
+              This wildcard route is shown when you land on an invalid URL.
+            </p>
+          </div>
+        </article>
+
+        <article class="bb-card utility-card">
+          <span class="utility-icon" aria-hidden="true">🐝</span>
+          <div>
+            <h3 class="utility-title">Chatbot widget</h3>
+            <code class="sitemap-path">no route</code>
+            <p class="caption-text mt-1">
+              It is a floating widget, so it is available on every page.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a routerLink="/" class="bb-btn-primary">Back to Home</a>
+      <a routerLink="/search" class="bb-btn-outline">Search content</a>
+      <a routerLink="/contact-us" class="bb-btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>

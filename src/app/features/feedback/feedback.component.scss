@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Feedback - Section 5.12
+   ========================================================================== */
+
+.eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(22, 101, 52, 0.1);
+  padding: 0.25rem 0.8rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+:host-context(body.dark) .eyebrow {
+  background: rgba(34, 197, 94, 0.16);
+  color: #22c55e;
+}
+
+/* ---------------- Star rating ---------------- */
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* Keep the native input focusable but visually hidden. */
+.star-input {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.star-label {
+  cursor: pointer;
+  font-size: 30px;
+  line-height: 1;
+  color: #d1d5db;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.star-label:hover {
+  transform: scale(1.12);
+}
+
+.star-label.is-filled {
+  color: #f59e0b;
+}
+
+:host-context(body.dark) .star-label {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+:host-context(body.dark) .star-label.is-filled {
+  color: #f59e0b;
+}
+
+/* Visible focus ring for keyboard users even though the input is clipped. */
+.star-input:focus-visible + .star-label {
+  outline: 3px solid #3b82f6;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------------- Confirmation banner ---------------- */
+.success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 1rem 1.15rem;
+  animation: fade-in 0.35s ease-out both;
+}
+
+:host-context(body.dark) .success-banner {
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.success-tick {
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 26px;
+  width: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #10b981;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.success-title {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+:host-context(body.dark) .success-title {
+  color: #6ee7b7;
+}
+
+/* ---------------- Side info ---------------- */
+.privacy-card {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.privacy-icon {
+  display: inline-flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.14);
+  font-size: 21px;
+  line-height: 1;
+}
+
+.privacy-list,
+.tips-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.privacy-list li,
+.tips-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+:host-context(body.dark) .privacy-list li,
+:host-context(body.dark) .tips-list li {
+  color: rgba(241, 245, 249, 0.8);
+}
+
+.privacy-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.tips-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #166534;
+}
+
+:host-context(body.dark) .tips-list li::before {
+  color: #22c55e;
+}

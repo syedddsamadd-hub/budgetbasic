@@ -1,0 +1,247 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Expense Planner</span>
+    </nav>
+
+    <header class="max-w-3xl">
+      <span class="eyebrow">Planner</span>
+      <h1 class="h2-section mt-2">Expense Planner</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Enter your sample expenses and see the total and remaining balance. The data lives only in
+        this session - it is cleared when you close the tab.
+      </p>
+    </header>
+
+    <!-- ==================== Summary ==================== -->
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      <div class="summary-card">
+        <span class="caption-text">Total planned expenses</span>
+        <span class="summary-value">{{ format(totalExpenses) }}</span>
+      </div>
+      <div class="summary-card">
+        <span class="caption-text">Sample income</span>
+        <span class="summary-value">{{ format(sampleIncomeControl.value ?? 0) }}</span>
+      </div>
+      <div class="summary-card" [class.summary-negative]="remainingBalance < 0">
+        <span class="caption-text">Remaining balance</span>
+        <span class="summary-value">{{ format(remainingBalance) }}</span>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,420px)_1fr]">
+      <!-- ==================== Entry form ==================== -->
+      <form class="bb-card" [formGroup]="form" (ngSubmit)="submitExpense()" novalidate>
+        <h2 class="h3-card">{{ isEditing ? 'Edit expense' : 'Add an expense' }}</h2>
+
+        <div class="mt-5 grid gap-5">
+          <div>
+            <label class="bb-label" for="expenseDate">
+              Date <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="expenseDate"
+              type="date"
+              class="bb-input"
+              [class.is-invalid]="submitted && dateControl.invalid"
+              formControlName="date"
+              [attr.aria-invalid]="submitted && dateControl.invalid"
+              aria-describedby="expenseDate-error"
+            />
+            @if (submitted && dateControl.errors) {
+              <p id="expenseDate-error" class="bb-error" role="alert">Please choose a date</p>
+            }
+          </div>
+
+          <div>
+            <label class="bb-label" for="expenseCategory">
+              Category <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="expenseCategory"
+              class="bb-input"
+              [class.is-invalid]="submitted && categoryControl.invalid"
+              formControlName="category"
+              [attr.aria-invalid]="submitted && categoryControl.invalid"
+              aria-describedby="expenseCategory-error"
+            >
+              <option value="">-- Select a category --</option>
+              @for (category of categories; track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+            @if (submitted && categoryControl.errors) {
+              <p id="expenseCategory-error" class="bb-error" role="alert">
+                Please select a category
+              </p>
+            }
+          </div>
+
+          <div>
+            <label class="bb-label" for="expenseDescription">
+              Description <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="expenseDescription"
+              type="text"
+              class="bb-input"
+              [class.is-invalid]="submitted && descriptionControl.invalid"
+              formControlName="description"
+              placeholder="e.g. Lunch with friends"
+              autocomplete="off"
+              [attr.aria-invalid]="submitted && descriptionControl.invalid"
+              aria-describedby="expenseDescription-error"
+            />
+            @if (submitted && descriptionControl.errors) {
+              <p id="expenseDescription-error" class="bb-error" role="alert">
+                @if (descriptionControl.errors['required']) {
+                  Please enter a description
+                } @else if (descriptionControl.errors['minlength']) {
+                  Description must be at least 2 characters
+                }
+              </p>
+            }
+          </div>
+
+          <div>
+            <label class="bb-label" for="expenseAmount">
+              Amount (Rs) <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="expenseAmount"
+              type="number"
+              class="bb-input"
+              [class.is-invalid]="submitted && amountControl.invalid"
+              formControlName="amount"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 450"
+              [attr.aria-invalid]="submitted && amountControl.invalid"
+              aria-describedby="expenseAmount-error"
+            />
+            @if (submitted && amountControl.errors) {
+              <p id="expenseAmount-error" class="bb-error" role="alert">
+                @if (amountControl.errors['required']) {
+                  Please enter an amount
+                } @else if (amountControl.errors['numeric']) {
+                  Please enter numbers only
+                } @else if (amountControl.errors['min']) {
+                  Amount must be greater than 0
+                }
+              </p>
+            }
+          </div>
+
+          <div class="border-t border-line pt-5 dark:border-white/10">
+            <label class="bb-label" for="sampleIncome">Sample monthly income (Rs)</label>
+            <input
+              id="sampleIncome"
+              type="number"
+              class="bb-input"
+              [formControl]="sampleIncomeControl"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              aria-describedby="sampleIncome-help"
+            />
+            <p id="sampleIncome-help" class="caption-text mt-1">
+              For demo purposes only - not a real bank balance.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="submit" class="bb-btn-primary">
+            {{ isEditing ? 'Save changes' : 'Add expense' }}
+          </button>
+          @if (isEditing) {
+            <button type="button" class="bb-btn-outline" (click)="cancelEdit()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <!-- ==================== Table ==================== -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="h3-card">Planned expenses ({{ expenses.length }})</h2>
+          @if (expenses.length > 0) {
+            <button type="button" class="bb-btn-outline" (click)="clearAll()">Clear all</button>
+          }
+        </div>
+
+        @if (expenses.length === 0) {
+          <div class="bb-card empty-state mt-4">
+            <p class="text-4xl" aria-hidden="true">🧾</p>
+            <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+              No expenses added yet. Add your first entry using the form.
+            </p>
+          </div>
+        } @else {
+          <div class="table-wrap mt-4">
+            <table class="expense-table">
+              <caption class="sr-only">
+                Planned sample expenses for this session
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Description</th>
+                  <th scope="col" class="text-right">Amount</th>
+                  <th scope="col" class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (expense of expenses; track expense.id) {
+                  <tr [class.row-editing]="editingId === expense.id">
+                    <td>{{ expense.date }}</td>
+                    <td>
+                      <span class="category-pill">{{ expense.category }}</span>
+                    </td>
+                    <td>{{ expense.description }}</td>
+                    <td class="text-right font-semibold">{{ format(expense.amount) }}</td>
+                    <td>
+                      <div class="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          class="row-btn"
+                          (click)="editExpense(expense.id)"
+                          [attr.aria-label]="'Edit expense ' + expense.description"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          class="row-btn row-btn-danger"
+                          (click)="removeExpense(expense.id)"
+                          [attr.aria-label]="'Remove expense ' + expense.description"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="3">Total</th>
+                  <td class="text-right font-bold">{{ format(totalExpenses) }}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        }
+
+        <p class="educational-note mt-6">
+          <strong>Educational estimate:</strong> This planner is for practice only. There are no real
+          financial transactions or permanent storage - entries are deleted when the session ends.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

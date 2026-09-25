@@ -1,0 +1,79 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Infographics</span>
+    </nav>
+
+    <header class="max-w-3xl" appScrollReveal>
+      <span class="eyebrow">Gallery</span>
+      <h1 class="h2-section mt-2">Infographics &amp; Learning Gallery</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Needs vs wants, the 50-30-20 split, the monthly budget cycle and saving challenges - all in a
+        visual format. Filter by topic.
+      </p>
+    </header>
+
+    <!-- ==================== Topic filter chips ==================== -->
+    <div class="mt-8" role="group" aria-label="Filter infographics by topic" appScrollReveal>
+      <div class="flex flex-wrap gap-2">
+        @for (topic of topics; track topic) {
+          <button
+            type="button"
+            class="bb-chip"
+            [class.is-active]="selectedTopic === topic"
+            [attr.aria-pressed]="selectedTopic === topic"
+            (click)="selectTopic(topic)"
+          >
+            {{ topic }}
+          </button>
+        }
+      </div>
+      <p class="caption-text mt-3">
+        Showing {{ filteredImages.length }} of {{ allImages.length }} infographics
+      </p>
+    </div>
+
+    <!-- ==================== Gallery grid ==================== -->
+    @if (filteredImages.length > 0) {
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (image of filteredImages; track image.id; let i = $index) {
+          <figure class="bb-card bb-card-hover gallery-card" appScrollReveal [revealDelay]="i * 60">
+            <img
+              class="gallery-image"
+              [src]="image.image"
+              [alt]="image.altText"
+              width="480"
+              height="300"
+              loading="lazy"
+            />
+            <figcaption class="mt-4">
+              <span class="topic-badge">{{ image.topic }}</span>
+              <p class="mt-2 font-body text-[14px] leading-relaxed text-ink-secondary dark:text-ink-onDark/70">
+                {{ image.caption }}
+              </p>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    } @else {
+      <div class="bb-card empty-state mt-6" role="status">
+        <p class="text-4xl" aria-hidden="true">🖼️</p>
+        <p class="body-text mt-3">
+          No infographics found for this topic. Try another topic.
+        </p>
+      </div>
+    }
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a routerLink="/needs-vs-wants" class="bb-btn-outline">Practice Needs vs Wants</a>
+      <a routerLink="/budget-rule" class="bb-btn-primary">Open 50-30-20 Calculator</a>
+    </div>
+
+    <p class="educational-note mt-8">
+      <strong>Note:</strong> All graphics are educational visuals made for this project (loaded
+      from the assets/images folder).
+    </p>
+  </div>
+</section>

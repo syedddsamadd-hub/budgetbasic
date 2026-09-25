@@ -1,0 +1,269 @@
+/* Section 10.4 - sticky, glass effect, shadow appears on scroll */
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Never overflow the viewport (defensive guard) */
+  max-width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.4s ease;
+
+  &.is-scrolled {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+}
+
+:host-context(body.dark) .site-navbar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.88);
+}
+
+/* Inner navbar: keeps the 1200px design cap but never exceeds 100% */
+.navbar-inner {
+  max-width: min(1200px, 100%);
+  overflow: hidden;
+}
+
+/* Small mobile screens (<480px): drop the logo text, keep only the bee mark.
+   Otherwise the logo plus the 4 icon buttons push the page into horizontal overflow. */
+@media (max-width: 479px) {
+  .navbar-brand {
+    display: none;
+  }
+}
+
+.navbar-brand {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #166534;
+}
+
+:host-context(body.dark) .navbar-brand {
+  color: #22c55e;
+}
+
+/* ---------------- Nav links + active underline animation (10.4/10.5) -------- */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  /* A little more compact on desktop: so that 10 long labels fit together */
+  padding: 0.45rem 0.4rem;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #1f2937;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    color: #22c55e;
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.nav-link-active {
+  color: #166534;
+
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+:host-context(body.dark) .nav-link {
+  color: #f1f5f9;
+
+  &:hover {
+    color: #22c55e;
+  }
+}
+
+:host-context(body.dark) .nav-link-active {
+  color: #22c55e;
+}
+
+/* ---------------- Icon buttons ---------------- */
+.icon-btn {
+  display: inline-flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #1f2937;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(34, 197, 94, 0.12);
+    transform: scale(1.08);
+  }
+}
+
+:host-context(body.dark) .icon-btn {
+  color: #f1f5f9;
+}
+
+/* Hide the hamburger below the desktop breakpoint only (xl = 1280px).
+   An explicit media query is required here because .icon-btn's display
+   overrides Tailwind's xl:hidden. */
+@media (min-width: 1280px) {
+  .nav-hamburger {
+    display: none;
+  }
+}
+
+/* ---------------- Hamburger ---------------- */
+.hamburger {
+  display: flex;
+  width: 20px;
+  flex-direction: column;
+  gap: 4px;
+
+  span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  &.is-open span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  &.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+
+/* ---------------- Mobile drawer (right -> left slide) ---------------- */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+
+  &.drawer-open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  height: 100dvh;
+  width: min(320px, 85vw);
+  flex-direction: column;
+  overflow-y: auto;
+  background: #ffffff;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  transition: transform 0.35s ease-out;
+
+  &.drawer-open {
+    transform: translateX(0);
+  }
+}
+
+:host-context(body.dark) .mobile-drawer {
+  background: #0f172a;
+}
+
+.drawer-link {
+  display: block;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background-color: rgba(34, 197, 94, 0.12);
+    color: #166534;
+    transform: translateX(4px);
+  }
+}
+
+.drawer-link-active {
+  background-color: #166534;
+  color: #ffffff;
+
+  &:hover {
+    background-color: #166534;
+    color: #ffffff;
+    transform: none;
+  }
+}
+
+:host-context(body.dark) .drawer-link {
+  color: #f1f5f9;
+
+  &:hover {
+    background-color: rgba(34, 197, 94, 0.18);
+    color: #22c55e;
+  }
+}
+
+:host-context(body.dark) .drawer-link-active {
+  background-color: #22c55e;
+  color: #0f172a;
+
+  &:hover {
+    background-color: #22c55e;
+    color: #0f172a;
+  }
+}

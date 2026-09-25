@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Needs versus wants comparison">
+  <rect width="480" height="300" rx="16" fill="#f9fafb"/>
+  <text x="240" y="42" text-anchor="middle" font-family="Poppins, Inter, sans-serif" font-size="22" font-weight="700" fill="#166534">Needs vs Wants</text>
+  <text x="240" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#6b7280">Essential spending first, optional spending later</text>
+
+  <rect x="24" y="84" width="200" height="190" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="24" y="84" width="200" height="40" rx="14" fill="#166534"/>
+  <rect x="24" y="110" width="200" height="14" fill="#166534"/>
+  <text x="124" y="110" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16" font-weight="600" fill="#ffffff">NEEDS</text>
+  <g font-family="Inter, sans-serif" font-size="13" fill="#1f2937">
+    <text x="44" y="152">🏠 Rent / Hostel</text>
+    <text x="44" y="180">📚 Books</text>
+    <text x="44" y="208">🚌 Transport</text>
+    <text x="44" y="236">💊 Medicines</text>
+    <text x="44" y="264">🎓 University fees</text>
+  </g>
+
+  <rect x="256" y="84" width="200" height="190" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="256" y="84" width="200" height="40" rx="14" fill="#f59e0b"/>
+  <rect x="256" y="110" width="200" height="14" fill="#f59e0b"/>
+  <text x="356" y="110" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16" font-weight="600" fill="#ffffff">WANTS</text>
+  <g font-family="Inter, sans-serif" font-size="13" fill="#1f2937">
+    <text x="276" y="152">🍟 Snacks</text>
+    <text x="276" y="180">📺 Streaming</text>
+    <text x="276" y="208">👟 Fashion</text>
+    <text x="276" y="236">🎮 Gaming skins</text>
+    <text x="276" y="264">🍔 Eating out</text>
+  </g>
+</svg>

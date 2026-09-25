@@ -1,0 +1,288 @@
+/* ==========================================================================
+   About Us - Section 5.12
+   Design system (Section 10): radius 16px cards, shadow 0 2px 8px,
+   green (#166534 / #22c55e) accents, dark mode via body.dark.
+   ========================================================================== */
+
+.eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(22, 101, 52, 0.1);
+  padding: 0.25rem 0.8rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.eyebrow-success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #0f766e;
+}
+
+:host-context(body.dark) .eyebrow {
+  background: rgba(34, 197, 94, 0.16);
+  color: #22c55e;
+}
+
+:host-context(body.dark) .eyebrow-success {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+/* ---------------- Hero banner ---------------- */
+.about-hero {
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #14532d 0%, #166534 55%, #22c55e 100%);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.about-hero-inner {
+  padding: 2.25rem 1.75rem;
+
+  @media (min-width: 768px) {
+    padding: 3rem 2.75rem;
+  }
+}
+
+.about-hero-logo {
+  height: 72px;
+  width: 72px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 8px;
+}
+
+/* ---------------- Purpose cards ---------------- */
+.purpose-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.purpose-icon {
+  display: inline-flex;
+  height: 52px;
+  width: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(22, 101, 52, 0.1);
+  font-size: 24px;
+  line-height: 1;
+}
+
+:host-context(body.dark) .purpose-icon {
+  background: rgba(34, 197, 94, 0.16);
+}
+
+/* ---------------- Feature / module cards ---------------- */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-icon {
+  display: inline-flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.12);
+  font-size: 21px;
+  line-height: 1;
+}
+
+:host-context(body.dark) .feature-icon {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #166534;
+  text-decoration: none;
+  transition: gap 0.2s ease;
+}
+
+.feature-link:hover {
+  gap: 0.65rem;
+}
+
+:host-context(body.dark) .feature-link {
+  color: #22c55e;
+}
+
+/* ---------------- Creators ---------------- */
+.creator-card {
+  text-align: center;
+}
+
+.creator-avatar {
+  display: inline-flex;
+  height: 64px;
+  width: 64px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.creator-avatar-primary {
+  background: linear-gradient(135deg, #166534, #22c55e);
+}
+
+.creator-avatar-accent {
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.creator-avatar-secondary {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+}
+
+.creator-name {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+:host-context(body.dark) .creator-name {
+  color: #f1f5f9;
+}
+
+.creator-role {
+  margin-top: 0.15rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #166534;
+}
+
+:host-context(body.dark) .creator-role {
+  color: #22c55e;
+}
+
+/* ---------------- Technology / transparency table ---------------- */
+.tech-list {
+  margin: 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+:host-context(body.dark) .tech-list {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.tech-row {
+  display: grid;
+  gap: 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 0;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 160px 1fr;
+    align-items: baseline;
+    gap: 1rem;
+  }
+}
+
+:host-context(body.dark) .tech-row {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.tech-row dt {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+:host-context(body.dark) .tech-row dt {
+  color: rgba(241, 245, 249, 0.6);
+}
+
+.tech-row dd {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+:host-context(body.dark) .tech-row dd {
+  color: #f1f5f9;
+}
+
+/* ---------------- Promise list ---------------- */
+.promise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.promise-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+:host-context(body.dark) .promise-list li {
+  color: rgba(241, 245, 249, 0.8);
+}
+
+.promise-tick {
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 22px;
+  width: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+:host-context(body.dark) .promise-tick {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+/* ---------------- Final CTA strip ---------------- */
+.about-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #166534, #14532d);
+  padding: 1.75rem 1.75rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+  @media (min-width: 768px) {
+    padding: 2rem 2.5rem;
+  }
+}

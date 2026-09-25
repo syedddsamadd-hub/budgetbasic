@@ -1,0 +1,119 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <!-- Breadcrumb -->
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Contact Us</span>
+    </nav>
+
+    <!-- ==================== Header ==================== -->
+    <header class="max-w-3xl" appScrollReveal>
+      <span class="eyebrow">Get in touch</span>
+      <h1 class="h2-section mt-2">Contact Us</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        If you have a question or suggestion about BudgetBasics, or spot a mistake, let us know.
+        Reach us through the options below.
+      </p>
+    </header>
+
+    <!-- ==================== Contact methods ==================== -->
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      @for (method of contactMethods; track method.label; let i = $index) {
+        <article class="bb-card bb-card-hover contact-card" appScrollReveal [revealDelay]="i * 70">
+          <span class="contact-icon" aria-hidden="true">{{ method.icon }}</span>
+          <h2 class="contact-label">{{ method.label }}</h2>
+
+          @if (method.href) {
+            <a class="contact-value contact-value-link" [href]="method.href" [attr.aria-label]="method.ariaLabel">
+              {{ method.value }}
+            </a>
+          } @else {
+            <p class="contact-value">{{ method.value }}</p>
+          }
+
+          <p class="caption-text mt-2 leading-relaxed">{{ method.note }}</p>
+
+          @if (method.href) {
+            <button type="button" class="copy-btn" (click)="copy(method.value)">
+              {{ copied === method.value ? 'Copied ✓' : 'Copy' }}
+            </button>
+          }
+        </article>
+      }
+    </div>
+
+    <!-- ==================== Social + feedback ==================== -->
+    <div class="mt-12 grid gap-6 lg:grid-cols-[1fr_minmax(0,380px)]">
+      <div class="bb-card" appScrollReveal>
+        <span class="eyebrow">Social</span>
+        <h2 class="h3-card mt-2">Follow along</h2>
+        <p class="caption-text mt-2">
+          These are demo links - this educational project has no live accounts yet.
+        </p>
+
+        <ul class="mt-5 grid gap-3 sm:grid-cols-3">
+          @for (social of socials; track social.label) {
+            <li>
+              <a
+                class="social-card"
+                [href]="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="social.label + ' (demo link, opens in a new tab)'"
+              >
+                <span class="social-icon" aria-hidden="true">{{ social.icon }}</span>
+                <span class="social-name">{{ social.label }}</span>
+                <span class="social-handle">{{ social.handle }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="bb-card feedback-cta" appScrollReveal [revealDelay]="80">
+        <span class="feedback-cta-icon" aria-hidden="true">💬</span>
+        <h2 class="h3-card mt-3">Share your feedback</h2>
+        <p class="caption-text mt-2 leading-relaxed">
+          How was your experience of the website? Let us know with the rating and comments form. The
+          data stays only in your browser - it is not sent anywhere.
+        </p>
+        <a routerLink="/feedback" class="bb-btn-primary mt-5">Open feedback form</a>
+      </div>
+    </div>
+
+    <!-- ==================== Support topics ==================== -->
+    <section class="mt-16" aria-labelledby="support-title">
+      <div class="max-w-2xl" appScrollReveal>
+        <span class="eyebrow">Quick help</span>
+        <h2 id="support-title" class="h2-section mt-2">Check these first</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          Many questions are already answered on these pages.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        @for (topic of supportTopics; track topic.title; let i = $index) {
+          <article class="bb-card bb-card-hover topic-card" appScrollReveal [revealDelay]="i * 60">
+            <span class="topic-icon" aria-hidden="true">{{ topic.icon }}</span>
+            <h3 class="h3-card mt-3">{{ topic.title }}</h3>
+            <p class="caption-text mt-2 leading-relaxed">{{ topic.description }}</p>
+            <a
+              class="topic-link"
+              [routerLink]="topic.path"
+              [attr.aria-label]="topic.cta + ': ' + topic.title"
+            >
+              {{ topic.cta }}
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <p class="educational-note mt-10">
+      <strong>Note:</strong> BudgetBasics provides educational content only. There is no financial
+      advice, account help or personal financial data sharing here.
+    </p>
+  </div>
+</section>

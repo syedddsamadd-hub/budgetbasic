@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "title": "Impulse Buying",
+    "scenario": "Ali buys a new game on every payday without planning.",
+    "correctiveAction": "Wait 24 hours before spending.",
+    "icon": "🛍️"
+  },
+  {
+    "id": 2,
+    "title": "Ignoring Small Expenses",
+    "scenario": "Money is spent on tea/coffee every day but it is never tracked.",
+    "correctiveAction": "Add a daily entry in the Expense Planner.",
+    "icon": "☕"
+  },
+  {
+    "id": 3,
+    "title": "Unused Subscriptions",
+    "scenario": "Sara forgets about several subscriptions that she no longer uses.",
+    "correctiveAction": "Review your subscriptions every month.",
+    "icon": "📺"
+  },
+  {
+    "id": 4,
+    "title": "Late Payments",
+    "scenario": "Hina pays her fees and utility bills after the due date and ends up paying late fees.",
+    "correctiveAction": "Add every bill's due date to a calendar or reminder.",
+    "icon": "⏰"
+  },
+  {
+    "id": 5,
+    "title": "Spending Without a Plan",
+    "scenario": "Bilal spends the whole month without a budget and runs out of money by the end of it.",
+    "correctiveAction": "Use the 50-30-20 calculator before the month starts.",
+    "icon": "🗓️"
+  }
+]

@@ -1,0 +1,70 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <!-- Breadcrumb -->
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Page Not Found</span>
+    </nav>
+
+    <!-- ==================== 404 hero ==================== -->
+    <div class="not-found-hero" appScrollReveal>
+      <div class="not-found-art" aria-hidden="true">
+        <span class="not-found-code">404</span>
+        <span class="not-found-bee animate-float">🐝</span>
+      </div>
+
+      <h1 class="h2-section mt-6 text-white">Page Not Found</h1>
+      <p class="not-found-message">
+        The page you are looking for does not exist - the link may be outdated, or there may be a
+        small mistake in the URL.
+      </p>
+
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a routerLink="/" class="bb-btn-white">Go to Home</a>
+        <a routerLink="/search" class="bb-btn-outline-light">Search content</a>
+      </div>
+    </div>
+
+    <!-- ==================== Recovery links ==================== -->
+    <section class="mt-14" aria-labelledby="recovery-title">
+      <div class="max-w-2xl" appScrollReveal>
+        <span class="eyebrow">Try these instead</span>
+        <h2 id="recovery-title" class="h2-section mt-2">Popular destinations</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          These pages are used the most.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        @for (link of recoveryLinks; track link.path; let i = $index) {
+          <a
+            class="bb-card bb-card-hover recovery-card"
+            [routerLink]="link.path"
+            appScrollReveal
+            [revealDelay]="i * 70"
+          >
+            <span class="recovery-icon" aria-hidden="true">{{ link.icon }}</span>
+            <h3 class="h3-card mt-3">{{ link.title }}</h3>
+            <p class="caption-text mt-2 leading-relaxed">{{ link.description }}</p>
+            <span class="recovery-arrow" aria-hidden="true">→</span>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- ==================== Help strip ==================== -->
+    <div class="help-strip mt-12" appScrollReveal>
+      <div>
+        <h2 class="h3-card text-white">Still can't find the page?</h2>
+        <p class="mt-1 font-body text-caption text-white/80">
+          Let us know which page you were looking for - we'll fix the link.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/contact-us" class="bb-btn-white">Contact Us</a>
+        <a routerLink="/feedback" class="bb-btn-outline-light">Report a problem</a>
+      </div>
+    </div>
+  </div>
+</section>

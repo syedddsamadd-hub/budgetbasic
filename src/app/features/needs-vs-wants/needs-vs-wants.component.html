@@ -1,0 +1,181 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Needs vs Wants</span>
+    </nav>
+
+    <header class="max-w-3xl" appScrollReveal>
+      <span class="eyebrow">Module</span>
+      <h1 class="h2-section mt-2">Needs vs Wants</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Recognise essential and optional spending. Tap <strong>Need</strong> or
+        <strong>Want</strong> on each item - you get instant feedback and an explanation.
+      </p>
+    </header>
+
+    <!-- ==================== Score bar ==================== -->
+    <div class="bb-card mt-8" appScrollReveal>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="caption-text">Your score (this session)</p>
+          <p class="score-value">{{ score }} / {{ items.length }}</p>
+        </div>
+        <div class="min-w-[180px] flex-1">
+          <div class="bb-progress-track">
+            <div
+              class="bb-progress-fill"
+              [style.width.%]="progressPercent"
+              role="progressbar"
+              [attr.aria-valuenow]="answeredCount"
+              aria-valuemin="0"
+              [attr.aria-valuemax]="items.length"
+              aria-label="Answered items"
+            ></div>
+          </div>
+          <p class="caption-text mt-1">{{ answeredCount }} of {{ items.length }} answered</p>
+        </div>
+        <button type="button" class="bb-btn-outline" (click)="resetGame()">Play again</button>
+      </div>
+
+      @if (allAnswered) {
+        <p class="mt-4 rounded-input bg-secondary/15 px-4 py-3 font-body text-[14px] font-medium text-secondary">
+          Round complete! Score: {{ score }} / {{ items.length }}. Try another round.
+        </p>
+      }
+    </div>
+
+    <!-- ==================== Classification game ==================== -->
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      @for (item of items; track item.id; let i = $index) {
+        <article
+          class="bb-card item-card"
+          [class.item-correct]="answers[item.id]?.correct === true"
+          [class.item-wrong]="answers[item.id]?.correct === false"
+          appScrollReveal
+          [revealDelay]="i * 40"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="item-icon" aria-hidden="true">{{ item.icon }}</span>
+              <div>
+                <h2 class="h3-card">{{ item.itemName }}</h2>
+                <p class="caption-text">Need or Want?</p>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                type="button"
+                class="choice-btn choice-need"
+                [disabled]="isAnswered(item.id)"
+                (click)="classify(item, 'need')"
+                [attr.aria-label]="'Classify ' + item.itemName + ' as a need'"
+              >
+                Need
+              </button>
+              <button
+                type="button"
+                class="choice-btn choice-want"
+                [disabled]="isAnswered(item.id)"
+                (click)="classify(item, 'want')"
+                [attr.aria-label]="'Classify ' + item.itemName + ' as a want'"
+              >
+                Want
+              </button>
+            </div>
+          </div>
+
+          @if (answers[item.id]; as answer) {
+            <div
+              class="feedback mt-4"
+              [class.feedback-correct]="answer.correct"
+              [class.feedback-wrong]="!answer.correct"
+              role="status"
+            >
+              <p class="font-heading text-[14px] font-semibold">
+                @if (answer.correct) {
+                  ✅ Correct! This is a {{ item.correctAnswer }}.
+                } @else {
+                  ❌ Not quite. This is actually a {{ item.correctAnswer }}.
+                }
+              </p>
+              <p class="mt-1 font-body text-[13px] leading-relaxed">{{ item.explanation }}</p>
+            </div>
+          }
+        </article>
+      }
+    </div>
+
+    <!-- ==================== Examples ==================== -->
+    <div class="mt-14 grid gap-6 md:grid-cols-2">
+      <article class="bb-card" appScrollReveal>
+        <h2 class="h3-card text-success">Essential - Needs</h2>
+        <p class="caption-text mt-1">Budget for these first.</p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          @for (example of needExamples; track example.label) {
+            <li class="example-item">
+              <span aria-hidden="true">{{ example.icon }}</span>
+              <span>{{ example.label }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="bb-card" appScrollReveal [revealDelay]="100">
+        <h2 class="h3-card text-secondary">Optional - Wants</h2>
+        <p class="caption-text mt-1">These come later, if the budget allows.</p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          @for (example of wantExamples; track example.label) {
+            <li class="example-item">
+              <span aria-hidden="true">{{ example.icon }}</span>
+              <span>{{ example.label }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+
+    <!-- ==================== Decision guide ==================== -->
+    <section class="mt-14" aria-labelledby="decision-guide-title" appScrollReveal>
+      <h2 id="decision-guide-title" class="h2-section">Visual Decision Guide</h2>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Follow this flow before any big purchase - delaying non-essential purchases is the easiest
+        saving of all.
+      </p>
+
+      <div class="guide mt-8">
+        <div class="guide-question">
+          <p class="font-heading text-[16px] font-semibold">Is it essential now?</p>
+          <p class="caption-text">Is it needed right now?</p>
+        </div>
+
+        <div class="guide-branches" aria-hidden="true">
+          <span class="guide-arrow guide-arrow-yes">↙ YES</span>
+          <span class="guide-arrow guide-arrow-no">NO ↘</span>
+        </div>
+
+        <div class="guide-outcomes">
+          <div class="guide-outcome guide-outcome-yes">
+            <p class="font-heading text-[15px] font-semibold text-success">Prioritise</p>
+            <p class="caption-text">
+              Make room for it in the budget, compare prices, then buy.
+            </p>
+          </div>
+          <div class="guide-outcome guide-outcome-no">
+            <p class="font-heading text-[15px] font-semibold text-danger">It can wait</p>
+            <p class="caption-text">
+              Wait 24 hours. If it still feels necessary, come back.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- <p class="educational-note mt-10">
+      <strong>Educational only:</strong> This classification and score are for learning. Spending on
+      health, safety or family needs always comes first.
+    </p> -->
+  </div>
+</section>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "keywords": ["need", "needs"],
+    "answer": "A need is something essential, like rent, food or transport."
+  },
+  {
+    "id": 2,
+    "keywords": ["save", "saving", "savings", "how much"],
+    "answer": "A common guideline: save 20% of your income (see the 50-30-20 rule)."
+  },
+  {
+    "id": 3,
+    "keywords": ["overspend", "overspending", "spending too much"],
+    "answer": "To avoid overspending, use the Expense Planner."
+  },
+  {
+    "id": 4,
+    "keywords": ["want", "wants"],
+    "answer": "A want is optional, like games, streaming or fashion."
+  },
+  {
+    "id": 5,
+    "keywords": ["budget", "budgeting", "50", "30", "20", "rule"],
+    "answer": "50-30-20 rule: 50% of income to needs, 30% to wants and 20% to savings. Try the calculator on the Budget Rule page."
+  },
+  {
+    "id": 6,
+    "keywords": ["expense", "expenses", "spending"],
+    "answer": "Log your expenses in the Expense Planner - with date, category, description and amount."
+  },
+  {
+    "id": 7,
+    "keywords": ["goal", "goals", "target"],
+    "answer": "On the Savings Goals page, enter the goal name, target amount and monthly contribution to see the estimated months."
+  },
+  {
+    "id": 8,
+    "keywords": ["hello", "hi", "hey"],
+    "answer": "Hello! I'm the BudgetBasics assistant. Ask: 'What is a need?', 'How much should I save?' or 'How do I avoid overspending?'"
+  },
+  {
+    "id": 9,
+    "keywords": ["mistake", "mistakes"],
+    "answer": "Common mistakes: impulse buying, ignoring small expenses, unused subscriptions, and spending without a plan. See the Money Mistakes page."
+  },
+  {
+    "id": 10,
+    "keywords": ["feedback", "contact", "help"],
+    "answer": "You can share your thoughts on the Feedback page, and email/social links are available on the Contact Us page."
+  },
+  {
+    "id": 11,
+    "keywords": ["thank", "thanks"],
+    "answer": "You're welcome! Ask again any time you have a question."
+  }
+]

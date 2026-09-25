@@ -1,0 +1,472 @@
+<!-- ============================ 1. HERO ============================ -->
+<section
+  class="hero-section relative isolate overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-light"
+  aria-labelledby="hero-title"
+>
+  <!-- Subtle grain texture + soft depth blobs (never block clicks) -->
+  <div class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -left-24 -top-24 h-[340px] w-[340px] rounded-full bg-white/10"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute bottom-6 left-1/2 h-[160px] w-[160px] rounded-full bg-white/5"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="container-bb relative z-10 grid min-h-[90vh] grid-cols-1 items-center gap-14 py-14 text-center min-[900px]:grid-cols-[55fr_45fr] min-[900px]:gap-10 min-[900px]:py-20 min-[900px]:text-left"
+  >
+    <!-- ---------------- LEFT: copy + CTAs ---------------- -->
+    <div class="mx-auto max-w-[560px] animate-fade-in-up min-[900px]:mx-0">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-[18px] py-[9px] text-[13px] font-medium text-white"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+          <path d="M6 12v5.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V12" />
+        </svg>
+        NextGen BudgetBee · Educational
+      </span>
+
+      <h1
+        id="hero-title"
+        class="mt-6 font-heading text-[38px] font-extrabold leading-tight tracking-tight text-white min-[900px]:text-[56px]"
+      >
+        Learn to Budget, Save Smart
+      </h1>
+
+      <p
+        class="mx-auto mt-5 max-w-[480px] font-body text-[17px] leading-relaxed text-white/85 min-[900px]:mx-0"
+      >
+        Master your money with simple lessons, practical tools and real-life examples. Build better
+        habits, make smarter choices, and create the financial future you want.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3 min-[900px]:justify-start">
+        <a
+          routerLink="/budget-rule"
+          class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-heading text-[15px] font-bold text-primary shadow-lg transition duration-150 ease-out hover:-translate-y-0.5 hover:shadow-xl"
+        >
+          Try 50-30-20 Calculator
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+
+        <a
+          routerLink="/budgeting-basics"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-white bg-transparent px-6 py-3 font-heading text-[15px] font-bold text-white transition duration-150 ease-out hover:-translate-y-0.5 hover:bg-white/10"
+        >
+          Learn Basics
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="mt-7 text-[14px] font-medium text-white/70">
+        <span>6 Learning Modules</span>
+        <span class="mx-2" aria-hidden="true">•</span>
+        <span>100% Free</span>
+        <span class="mx-2" aria-hidden="true">•</span>
+        <span>No Sign-up Required</span>
+      </p>
+    </div>
+
+    <!-- ---------------- RIGHT: floating preview card ---------------- -->
+    <div
+      class="relative mx-auto w-full max-w-[420px] min-[900px]:mx-0 min-[900px]:ml-auto"
+      [@heroIllustration]="heroReady() ? 'shown' : 'hidden'"
+    >
+      <!-- Decorative sparkle strokes near the top-right corner -->
+      <svg
+        class="pointer-events-none absolute -right-4 -top-10 h-24 w-24 text-white/40"
+        viewBox="0 0 80 80"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M50 26 52 8" />
+        <path d="M64 30 78 20" />
+        <path d="M62 44 76 50" />
+        <path d="M44 22 38 4" />
+      </svg>
+
+      <!-- Coin-stack badge (top-right, overlapping the card edge) -->
+      <div
+        class="absolute -right-4 -top-5 z-20 flex h-16 w-16 items-center justify-center rounded-full bg-primary-light text-white shadow-[0_12px_30px_rgba(10,30,20,0.35)]"
+        aria-hidden="true"
+      >
+        <svg
+          class="h-7 w-7"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <ellipse cx="12" cy="6" rx="7" ry="3" />
+          <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+          <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+        </svg>
+      </div>
+
+      <!-- Trending-up badge (bottom-right, overlapping the card edge) -->
+      <div
+        class="absolute -bottom-5 -right-4 z-20 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-primary-dark text-white shadow-[0_12px_30px_rgba(10,30,20,0.35)]"
+        aria-hidden="true"
+      >
+        <svg
+          class="h-7 w-7"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="3 17 9 11 13 15 21 7" />
+          <polyline points="14 7 21 7 21 14" />
+        </svg>
+      </div>
+
+      <!-- Small translucent circle (desktop only) -->
+      <div
+        class="absolute -bottom-7 -left-7 z-0 hidden h-10 w-10 rounded-full bg-white/20 min-[900px]:block"
+        aria-hidden="true"
+      ></div>
+
+      <article class="hero-card relative z-10 rounded-[22px] bg-white p-[30px] text-left">
+        <h2 class="font-heading text-[23px] font-bold text-ink">50 / 30 / 20 Rule</h2>
+        <p class="mt-1 text-[13.5px] text-ink-secondary">A simple way to manage your money</p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-6">
+          <div class="hero-donut relative h-[170px] w-[170px] shrink-0">
+            <div
+              class="absolute left-1/2 top-1/2 flex h-[96px] w-[96px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white"
+            >
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-ink-secondary"
+                >Total</span
+              >
+              <span class="text-[13px] font-bold text-ink">Income</span>
+            </div>
+
+            <span class="absolute right-[8px] top-1/2 -translate-y-1/2 text-[13px] font-bold text-white"
+              >50%</span
+            >
+            <span class="absolute bottom-[20px] left-[14px] text-[12px] font-bold text-white"
+              >30%</span
+            >
+            <span class="absolute left-[16px] top-[16px] text-[12px] font-bold text-primary-dark"
+              >20%</span
+            >
+          </div>
+
+          <ul class="min-w-[130px] flex-1 space-y-3 text-[13.5px] text-ink">
+            <li class="flex items-center gap-2">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-primary-light"></span>
+              <span class="font-medium">Needs</span>
+              <span class="ml-auto font-semibold">50%</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-secondary"></span>
+              <span class="font-medium">Wants</span>
+              <span class="ml-auto font-semibold">30%</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-[#eab308]"></span>
+              <span class="font-medium">Savings</span>
+              <span class="ml-auto font-semibold">20%</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- The conic-gradient donut has no semantics, so expose the split to screen readers -->
+        <p class="sr-only">The 50-30-20 rule splits income into Needs 50%, Wants 30%, and Savings 20%.</p>
+
+        <div class="mt-6 flex items-start gap-3 rounded-xl bg-green-50 p-4">
+          <svg
+            class="h-5 w-5 shrink-0 text-primary-light"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" />
+          </svg>
+          <div>
+            <p class="text-[14px] font-bold text-primary">Small changes. Big results.</p>
+            <p class="mt-0.5 text-[12.5px] text-ink-secondary">Budget today, freedom tomorrow.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 2. QUICK STATS ========================= -->
+<section class="stats-section" aria-label="Quick facts about BudgetBasics">
+  <div class="container-bb grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="stat-card" appScrollReveal>
+      <span class="stat-label">Site Visitors</span>
+      <app-visitor-counter />
+    </div>
+
+    <div class="stat-card" appScrollReveal [revealDelay]="80">
+      <span class="stat-label">Current Date &amp; Time</span>
+      <app-real-time-clock />
+    </div>
+
+    <div class="stat-card" appScrollReveal [revealDelay]="160">
+      <span class="stat-icon" aria-hidden="true">📚</span>
+      <span class="stat-value">6</span>
+      <span class="stat-label">Learning Modules</span>
+    </div>
+
+    <div class="stat-card" appScrollReveal [revealDelay]="240">
+      <span class="stat-icon" aria-hidden="true">🎓</span>
+      <span class="stat-value">100%</span>
+      <span class="stat-label">Free &amp; Educational</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3. FEATURED TIPS ======================= -->
+<section class="bg-page-light py-16 transition-colors duration-300 dark:bg-page-dark md:py-24" aria-labelledby="tips-title">
+  <div class="container-bb">
+    <div class="max-w-2xl" appScrollReveal>
+      <span class="section-eyebrow">Featured Tips</span>
+      <h2 id="tips-title" class="h2-section mt-2">Quick Facts &amp; Budgeting Tips</h2>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        These tips load from <code>tips.json</code> - no code change is needed to add a new tip.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      @for (tip of featuredTips; track tip.id; let i = $index) {
+        <a
+          class="bb-card bb-card-hover flex flex-col no-underline"
+          [routerLink]="tipLink(tip)"
+          appScrollReveal
+          [revealDelay]="i * 80"
+        >
+          <span class="tip-icon" aria-hidden="true">💡</span>
+          <span class="mt-4 inline-block w-fit rounded-full bg-primary/10 px-3 py-1 font-body text-caption font-semibold text-primary dark:bg-primary-light/15 dark:text-primary-light">
+            {{ tip.category }}
+          </span>
+          <h3 class="h3-card mt-3 text-ink dark:text-ink-onDark">{{ tip.title }}</h3>
+          <p class="mt-2 flex-1 font-body text-[14px] leading-relaxed text-ink-secondary dark:text-ink-onDark/70">
+            {{ tip.description }}
+          </p>
+          <span class="mt-4 font-heading text-[14px] font-semibold text-primary dark:text-primary-light">
+            Read more →
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 4. EXPLORE MODULES ====================== -->
+<section class="bg-card-light py-16 transition-colors duration-300 dark:bg-card-dark md:py-24" aria-labelledby="modules-title">
+  <div class="container-bb">
+    <div class="max-w-2xl" appScrollReveal>
+      <span class="section-eyebrow">Explore Modules</span>
+      <h2 id="modules-title" class="h2-section mt-2">Every Module, a New Skill</h2>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Start with the basics, then use the calculators to work out your own budget.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (module of modules; track module.path; let i = $index) {
+        <article class="bb-card bb-card-hover flex flex-col" appScrollReveal [revealDelay]="i * 70">
+          <span class="module-icon" aria-hidden="true">{{ module.icon }}</span>
+          <h3 class="h3-card mt-4" [style.color]="module.accentColor">{{ module.title }}</h3>
+          <p class="mt-2 flex-1 font-body text-[14px] leading-relaxed text-ink-secondary dark:text-ink-onDark/70">
+            {{ module.description }}
+          </p>
+          <a
+            [routerLink]="module.path"
+            class="mt-5 inline-flex items-center gap-1 font-heading text-[14px] font-semibold text-primary dark:text-primary-light"
+            [attr.aria-label]="'Explore ' + module.title"
+          >
+            Explore {{ module.title }} →
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5. HOW IT WORKS ======================= -->
+<section class="bg-primary py-16 md:py-24" aria-labelledby="how-title">
+  <div class="container-bb">
+    <div class="mx-auto max-w-2xl text-center" appScrollReveal>
+      <span class="section-eyebrow section-eyebrow-light">How It Works</span>
+      <h2 id="how-title" class="h2-section mt-2 !text-white">Three Simple Steps</h2>
+      <p class="mt-3 font-body text-[15px] leading-relaxed text-white/80">
+        Learn, calculate and build a habit - that's all there is to it.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-8 md:grid-cols-3">
+      @for (step of steps; track step.number; let i = $index) {
+        <li class="how-step" appScrollReveal [revealDelay]="i * 100">
+          <span class="step-badge" aria-hidden="true">{{ step.number }}</span>
+          <span class="mt-4 block text-3xl" aria-hidden="true">{{ step.icon }}</span>
+          <h3 class="mt-3 font-heading text-[18px] font-semibold text-white">{{ step.title }}</h3>
+          <p class="mt-2 font-body text-[14px] leading-relaxed text-white/80">
+            {{ step.description }}
+          </p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- =================== 6. INFOGRAPHICS PREVIEW =================== -->
+<section class="bg-page-light py-16 transition-colors duration-300 dark:bg-page-dark md:py-24" aria-labelledby="infographics-title">
+  <div class="container-bb">
+    <div class="flex flex-wrap items-end justify-between gap-4" appScrollReveal>
+      <div class="max-w-2xl">
+        <span class="section-eyebrow">Infographics</span>
+        <h2 id="infographics-title" class="h2-section mt-2">Visual Learning Gallery</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          Understand concepts through visuals - needs vs wants, the 50-30-20 split and the budget cycle.
+        </p>
+      </div>
+      <a routerLink="/infographics" class="bb-btn-outline">View All Infographics →</a>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (info of infographicPreview; track info.id; let i = $index) {
+        <figure class="bb-card bb-card-hover" appScrollReveal [revealDelay]="i * 80">
+          <img
+            class="w-full rounded-input border border-line bg-page-light object-cover"
+            [src]="info.image"
+            [alt]="info.altText"
+            width="480"
+            height="300"
+            loading="lazy"
+          />
+          <figcaption class="mt-4">
+            <h3 class="h3-card">{{ info.topic }}</h3>
+            <p class="mt-1 font-body text-caption text-ink-secondary dark:text-ink-onDark/70">
+              {{ info.caption }}
+            </p>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. MONEY MISTAKES PREVIEW ================= -->
+<section class="bg-card-light py-16 transition-colors duration-300 dark:bg-card-dark md:py-24" aria-labelledby="mistakes-title">
+  <div class="container-bb">
+    <div class="flex flex-wrap items-end justify-between gap-4" appScrollReveal>
+      <div class="max-w-2xl">
+        <span class="section-eyebrow">Money Mistakes</span>
+        <h2 id="mistakes-title" class="h2-section mt-2">Common Mistakes &amp; How to Fix Them</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          Open the accordion to see a realistic scenario and a corrective action for each mistake.
+        </p>
+      </div>
+      <a routerLink="/money-mistakes" class="bb-btn-outline">See All Mistakes →</a>
+    </div>
+
+    <div class="mt-8 space-y-4">
+      @for (mistake of mistakePreview; track mistake.id) {
+        <article class="accordion-card" [class.is-open]="isMistakeOpen(mistake.id)" appScrollReveal>
+          <h3 class="m-0">
+            <button
+              type="button"
+              class="accordion-trigger"
+              [id]="'home-mistake-btn-' + mistake.id"
+              [attr.aria-expanded]="isMistakeOpen(mistake.id)"
+              [attr.aria-controls]="'home-mistake-panel-' + mistake.id"
+              (click)="toggleMistake(mistake.id)"
+            >
+              <span class="flex items-center gap-3">
+                <span class="text-xl" aria-hidden="true">{{ mistake.icon }}</span>
+                <span>{{ mistake.title }}</span>
+              </span>
+              <span class="accordion-chevron" aria-hidden="true">⌄</span>
+            </button>
+          </h3>
+          <div
+            class="accordion-panel"
+            [id]="'home-mistake-panel-' + mistake.id"
+            role="region"
+            [attr.aria-labelledby]="'home-mistake-btn-' + mistake.id"
+            [@expandCollapse]="isMistakeOpen(mistake.id) ? 'expanded' : 'collapsed'"
+          >
+            <div class="accordion-body">
+              <p>
+                <strong>Scenario:</strong>
+                <span>{{ mistake.scenario }}</span>
+              </p>
+              <p class="mt-2">
+                <strong>Fix:</strong>
+                <span>{{ mistake.correctiveAction }}</span>
+              </p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 8. FINAL CTA ======================== -->
+<section class="final-cta py-16 md:py-24" aria-labelledby="cta-title">
+  <div class="container-bb text-center" appScrollReveal>
+    <h2 id="cta-title" class="h2-section !text-white">Start Budgeting Smarter Today</h2>
+    <p class="mx-auto mt-3 max-w-2xl font-body text-[16px] leading-relaxed text-white/85">
+      Have a question? The BudgetBasics rule-based chatbot answers instantly on needs, wants,
+      savings and overspending - completely free.
+    </p>
+    <button type="button" class="bb-btn-white mt-8" (click)="openChatbot()">
+      🤖 Try the AI Chatbot
+    </button>
+  </div>
+</section>

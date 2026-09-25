@@ -1,0 +1,157 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <!-- Breadcrumb -->
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">About Us</span>
+    </nav>
+
+    <!-- ==================== Hero ==================== -->
+    <header class="about-hero" appScrollReveal>
+      <div class="about-hero-inner">
+        <img
+          src="assets/images/logo.svg"
+          alt="BudgetBasics bee logo"
+          class="about-hero-logo"
+          width="72"
+          height="72"
+        />
+
+        <span class="eyebrow mt-4">{{ tagline }}</span>
+        <h1 class="h2-section mt-3 text-white">About BudgetBasics</h1>
+        <p class="mt-4 max-w-2xl font-body text-[15px] leading-relaxed text-white/85 md:text-[16px]">
+          BudgetBasics is a free educational website that teaches students how to manage money.
+          There is no login, no bank account and no fee - just clear explanations, visuals and simple
+          calculators.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a routerLink="/budgeting-basics" class="bb-btn-white">Start learning</a>
+          <a routerLink="/contact-us" class="bb-btn-outline-light">Contact us</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== Purpose cards ==================== -->
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      @for (card of purposeCards; track card.title; let i = $index) {
+        <article class="bb-card bb-card-hover purpose-card" appScrollReveal [revealDelay]="i * 80">
+          <span class="purpose-icon" aria-hidden="true">{{ card.icon }}</span>
+          <h2 class="h3-card mt-4">{{ card.title }}</h2>
+          <p class="caption-text mt-2 leading-relaxed">{{ card.description }}</p>
+        </article>
+      }
+    </div>
+
+    <!-- ==================== What you can do here ==================== -->
+    <section class="mt-16" aria-labelledby="modules-title">
+      <div class="max-w-2xl" appScrollReveal>
+        <span class="eyebrow">Modules</span>
+        <h2 id="modules-title" class="h2-section mt-2">What you can do here</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          Each module teaches a different skill. Go straight to any page from its card.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (feature of featureLinks; track feature.title; let i = $index) {
+          <article class="bb-card bb-card-hover feature-card" appScrollReveal [revealDelay]="i * 60">
+            <span class="feature-icon" aria-hidden="true">{{ feature.icon }}</span>
+            <h3 class="h3-card mt-3">{{ feature.title }}</h3>
+            <p class="caption-text mt-2 leading-relaxed">{{ feature.description }}</p>
+            <a
+              class="feature-link mt-4"
+              [routerLink]="feature.path"
+              [attr.aria-label]="feature.cta + ': ' + feature.title"
+            >
+              {{ feature.cta }}
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- ==================== Creators ==================== -->
+    <section class="mt-16" aria-labelledby="creators-title">
+      <div class="max-w-2xl" appScrollReveal>
+        <span class="eyebrow">The Team</span>
+        <h2 id="creators-title" class="h2-section mt-2">Who built this</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          BudgetBasics was built by students, for students - content, design and testing together.
+        </p>
+      </div>
+
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        @for (creator of creators; track creator.name; let i = $index) {
+          <li
+            class="bb-card bb-card-hover creator-card"
+            appScrollReveal
+            [revealDelay]="i * 70"
+          >
+            <span class="creator-avatar" [class]="'creator-avatar-' + creator.accent" aria-hidden="true">
+              {{ creator.initials }}
+            </span>
+            <h3 class="creator-name mt-3">{{ creator.name }}</h3>
+            <p class="creator-role">{{ creator.role }}</p>
+            <p class="caption-text mt-2 leading-relaxed">{{ creator.focus }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- ==================== Transparency ==================== -->
+    <section class="mt-16 grid gap-6 lg:grid-cols-2" aria-labelledby="tech-title">
+      <div class="bb-card" appScrollReveal>
+        <span class="eyebrow">Transparency</span>
+        <h2 id="tech-title" class="h2-section mt-2">How it is built</h2>
+        <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+          All content comes from static JSON files. No backend, database or external service is
+          involved.
+        </p>
+
+        <dl class="tech-list mt-6">
+          @for (fact of techFacts; track fact.label) {
+            <div class="tech-row">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+
+      <div class="bb-card promise-card" appScrollReveal [revealDelay]="80">
+        <span class="eyebrow eyebrow-success">Our Promise</span>
+        <h2 class="h2-section mt-2">Safe &amp; educational only</h2>
+        <ul class="promise-list mt-5">
+          @for (promise of promises; track promise) {
+            <li>
+              <span class="promise-tick" aria-hidden="true">✓</span>
+              <span>{{ promise }}</span>
+            </li>
+          }
+        </ul>
+
+        <!-- <p class="educational-note mt-6">
+          <strong>Educational only:</strong> BudgetBasics does not give financial advice. All
+          calculator results are estimates - always do your own research before real decisions.
+        </p> -->
+      </div>
+    </section>
+
+    <!-- ==================== Final CTA ==================== -->
+    <div class="about-cta mt-14" appScrollReveal>
+      <div>
+        <h2 class="h3-card text-white">Have a question or a suggestion?</h2>
+        <p class="mt-1 font-body text-caption text-white/80">
+          Reach us through the feedback form or the Contact Us page.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/feedback" class="bb-btn-white">Give feedback</a>
+        <a routerLink="/sitemap" class="bb-btn-outline-light">View sitemap</a>
+      </div>
+    </div>
+  </div>
+</section>

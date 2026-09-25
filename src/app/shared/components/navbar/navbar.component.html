@@ -1,0 +1,114 @@
+<header class="site-navbar" [class.is-scrolled]="isScrolled">
+  <nav
+    class="navbar-inner container-bb flex min-h-[72px] items-center justify-between gap-x-3 gap-y-1 py-0"
+    aria-label="Main navigation"
+  >
+    <!-- Logo -->
+    <a routerLink="/" class="flex shrink-0 items-center gap-2" aria-label="BudgetBasics home">
+      <img
+        src="assets/images/logo.svg"
+        alt="BudgetBasics logo"
+        class="h-9 w-9"
+        width="36"
+        height="36"
+      />
+      <span class="navbar-brand">BudgetBasics</span>
+    </a>
+
+    <!-- Desktop navigation links: with flex-1 + min-w-0 + flex-wrap they never
+         escape the navbar. When space runs out the links wrap INSIDE it, so the
+         page never gets horizontal scroll. -->
+    <ul class="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-x-1 gap-y-0.5 xl:flex">
+      @for (link of navLinks; track link.path) {
+        <li class="flex-shrink-0">
+          <a
+            class="nav-link"
+            [routerLink]="link.path"
+            routerLinkActive="nav-link-active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Right side actions -->
+    <div class="flex shrink-0 items-center gap-1">
+      <a routerLink="/search" class="icon-btn" aria-label="Search learning content" title="Search">
+        <span aria-hidden="true">🔍</span>
+      </a>
+
+      <app-dark-mode-toggle />
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="openChatbot()"
+        aria-label="Open the BudgetBasics chatbot assistant"
+        title="AI Chatbot"
+      >
+        <span aria-hidden="true">🤖</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn nav-hamburger xl:hidden"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-controls="mobile-nav-drawer"
+        [attr.aria-label]="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+      >
+        <span class="hamburger" [class.is-open]="isMenuOpen" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile drawer overlay + panel (kept outside the blurred header) -->
+<div class="drawer-overlay" [class.drawer-open]="isMenuOpen" (click)="closeMenu()" aria-hidden="true"></div>
+
+<aside
+  id="mobile-nav-drawer"
+  class="mobile-drawer"
+  [class.drawer-open]="isMenuOpen"
+  [attr.aria-hidden]="!isMenuOpen"
+  aria-label="Mobile navigation"
+>
+  <div class="flex items-center justify-between border-b border-line px-4 py-4 dark:border-white/10">
+    <span class="font-heading text-[16px] font-bold text-primary dark:text-primary-light">Menu</span>
+    <button type="button" class="icon-btn" (click)="closeMenu()" aria-label="Close navigation menu">
+      <span aria-hidden="true">✕</span>
+    </button>
+  </div>
+
+  <ul class="flex flex-col gap-1 p-4">
+    @for (link of navLinks; track link.path) {
+      <li>
+        <a
+          class="drawer-link"
+          [routerLink]="link.path"
+          routerLinkActive="drawer-link-active"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
+      </li>
+    }
+    <li>
+      <a class="drawer-link" routerLink="/search" routerLinkActive="drawer-link-active" (click)="closeMenu()">
+        Search
+      </a>
+    </li>
+    <li>
+      <a class="drawer-link" routerLink="/sitemap" routerLinkActive="drawer-link-active" (click)="closeMenu()">
+        Sitemap
+      </a>
+    </li>
+  </ul>
+</aside>

@@ -1,0 +1,151 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <!-- Breadcrumb -->
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">50-30-20 Rule</span>
+    </nav>
+
+    <header class="max-w-3xl">
+      <span class="eyebrow">Calculator</span>
+      <h1 class="h2-section mt-2">50-30-20 Budget Rule</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Enter your monthly income to see how much goes to 50% needs, 30% wants and 20% savings.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,420px)_1fr]">
+      <!-- ==================== Form ==================== -->
+      <form class="bb-card" [formGroup]="form" (ngSubmit)="calculate()" novalidate>
+        <h2 class="h3-card">Enter your monthly income</h2>
+
+        <div class="mt-5">
+          <label class="bb-label" for="monthlyIncome">
+            Monthly income (Rs) <span class="text-danger" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="monthlyIncome"
+            type="number"
+            class="bb-input"
+            [class.is-invalid]="submitted && monthlyIncomeControl.invalid"
+            formControlName="monthlyIncome"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            placeholder="e.g. 15000"
+            autocomplete="off"
+            [attr.aria-invalid]="submitted && monthlyIncomeControl.invalid"
+            aria-describedby="monthlyIncome-help monthlyIncome-error"
+          />
+          <p id="monthlyIncome-help" class="caption-text mt-1">
+            Numbers only - letters and symbols are not accepted. This is a demo value, not your real income.
+          </p>
+
+          @if (submitted && monthlyIncomeControl.errors) {
+            <p id="monthlyIncome-error" class="bb-error" role="alert">
+              @if (monthlyIncomeControl.errors['required']) {
+                Please enter your monthly income
+              } @else if (monthlyIncomeControl.errors['numeric']) {
+                Please enter numbers only (no letters or symbols)
+              } @else if (monthlyIncomeControl.errors['min']) {
+                Income must be greater than 0
+              }
+            </p>
+          }
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="submit" class="bb-btn-primary">Calculate split</button>
+          <button type="button" class="bb-btn-outline" (click)="reset()">Reset</button>
+        </div>
+      </form>
+
+      <!-- ==================== Results ==================== -->
+      <div>
+        @if (result) {
+          <div class="grid gap-6 sm:grid-cols-3">
+            <article class="bb-card result-card">
+              <span class="result-icon" aria-hidden="true">🏠</span>
+              <h3 class="h3-card mt-2">
+                Needs · {{ needsPercent }}%
+              </h3>
+              <p class="result-amount">{{ format(result.needs) }}</p>
+              <div class="bb-progress-track mt-3">
+                <div
+                  class="bb-progress-fill"
+                  [style.width.%]="needsBarWidth"
+                  role="progressbar"
+                  [attr.aria-valuenow]="needsBarWidth"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="'Needs share of income: ' + needsPercent + ' percent'"
+                ></div>
+              </div>
+              <p class="caption-text mt-2">Rent, food, transport, books, bills.</p>
+            </article>
+
+            <article class="bb-card result-card">
+              <span class="result-icon" aria-hidden="true">🎉</span>
+              <h3 class="h3-card mt-2">
+                Wants · {{ wantsPercent }}%
+              </h3>
+              <p class="result-amount">{{ format(result.wants) }}</p>
+              <div class="bb-progress-track mt-3">
+                <div
+                  class="bb-progress-fill"
+                  [style.width.%]="wantsBarWidth"
+                  role="progressbar"
+                  [attr.aria-valuenow]="wantsBarWidth"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="'Wants share of income: ' + wantsPercent + ' percent'"
+                ></div>
+              </div>
+              <p class="caption-text mt-2">Snacks, streaming, shopping, outings.</p>
+            </article>
+
+            <article class="bb-card result-card">
+              <span class="result-icon" aria-hidden="true">🐝</span>
+              <h3 class="h3-card mt-2">
+                Savings · {{ savingsPercent }}%
+              </h3>
+              <p class="result-amount">{{ format(result.savings) }}</p>
+              <div class="bb-progress-track mt-3">
+                <div
+                  class="bb-progress-fill"
+                  [style.width.%]="savingsBarWidth"
+                  role="progressbar"
+                  [attr.aria-valuenow]="savingsBarWidth"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="'Savings share of income: ' + savingsPercent + ' percent'"
+                ></div>
+              </div>
+              <p class="caption-text mt-2">Goals, emergency fund, future plans.</p>
+            </article>
+          </div>
+
+          <p class="mt-6 font-body text-[14px] text-ink-secondary dark:text-ink-onDark/70">
+            Monthly income: <strong>{{ format(result.income) }}</strong> ·
+            Open the <a routerLink="/savings-goals">Savings Goals calculator</a> to see how long
+            these savings will take to reach your target.
+          </p>
+        } @else {
+          <div class="bb-card result-placeholder">
+            <p class="result-icon-lg" aria-hidden="true">📊</p>
+            <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+              Enter your income and press <strong>Calculate split</strong> - three suggested amounts
+              and progress bars will appear here.
+            </p>
+          </div>
+        }
+
+        <!-- <p class="educational-note mt-6">
+          <strong>Educational estimate:</strong> This 50-30-20 split is an educational guideline -
+          adjust it to your own needs. It is not real banking or financial advice.
+        </p> -->
+      </div>
+    </div>
+  </div>
+</section>

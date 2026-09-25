@@ -1,0 +1,99 @@
+<footer class="site-footer">
+  <div class="container-bb grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Column 1: logo + tagline -->
+    <div>
+      <a routerLink="/" class="flex items-center gap-2" aria-label="BudgetBasics home">
+        <img
+          src="assets/images/logo.svg"
+          alt="BudgetBasics logo"
+          class="h-9 w-9"
+          width="36"
+          height="36"
+        />
+        <span class="footer-brand">BudgetBasics</span>
+      </a>
+      <p class="mt-4 font-body text-caption leading-relaxed text-white/75">
+        A simple place for students to learn budgeting. Income, needs vs wants, the 50-30-20 rule,
+        savings goals and expense planning - all on one website.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <app-visitor-counter />
+      </div>
+    </div>
+
+    <!-- Column 2: quick links -->
+    <nav aria-label="Quick links">
+      <h2 class="footer-heading">Quick Links</h2>
+      <ul class="mt-4 space-y-2">
+        @for (link of quickLinks; track link.path) {
+          <li>
+            <a class="footer-link" [routerLink]="link.path">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Column 3: legal / disclaimer -->
+    <nav aria-label="More pages">
+      <h2 class="footer-heading">More</h2>
+      <ul class="mt-4 space-y-2">
+        @for (link of moreLinks; track link.path) {
+          <li>
+            <a class="footer-link" [routerLink]="link.path">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+      <p class="mt-5 font-body text-caption leading-relaxed text-white/60">
+        BudgetBasics is an educational project only. There is no real banking, payment or financial
+        data storage - all calculator results are educational estimates.
+      </p>
+    </nav>
+
+    <!-- Column 4: contact + social -->
+    <div>
+      <h2 class="footer-heading">Contact</h2>
+      <ul class="mt-4 space-y-2 font-body text-caption text-white/75">
+        <li>
+          <a class="footer-link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </li>
+        <li>
+          <a class="footer-link" href="#main-content">{{ contact.phone }}</a>
+        </li>
+        <li>{{ contact.location }}</li>
+      </ul>
+
+      <ul class="mt-5 flex items-center gap-2">
+        @for (social of socials; track social.label) {
+          <li>
+            <a
+              class="social-link"
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.label + ' (opens in a new tab)'"
+            >
+              <span aria-hidden="true">{{ social.icon }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="mt-6">
+        <app-real-time-clock />
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="container-bb flex flex-col items-center justify-between gap-3 py-5 text-center sm:flex-row sm:text-left"
+    >
+      <p class="font-body text-caption text-white/70">
+        © {{ year }} BudgetBasics. Educational project - no real financial services.
+      </p>
+      <p class="font-body text-caption text-white/55">
+        Data source: static JSON files. Nothing is sent to any server.
+      </p>
+    </div>
+  </div>
+</footer>

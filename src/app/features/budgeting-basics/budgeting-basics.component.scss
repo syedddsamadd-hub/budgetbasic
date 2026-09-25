@@ -1,0 +1,176 @@
+.eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(22, 101, 52, 0.1);
+  padding: 0.25rem 0.8rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+:host-context(body.dark) .eyebrow {
+  background: rgba(34, 197, 94, 0.16);
+  color: #22c55e;
+}
+
+.concept-icon {
+  display: inline-flex;
+  height: 50px;
+  width: 50px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(22, 101, 52, 0.08);
+  font-size: 24px;
+  line-height: 1;
+}
+
+:host-context(body.dark) .concept-icon {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------- Sample budget table ---------------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+:host-context(body.dark) .table-wrap {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #1e293b;
+}
+
+.budget-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  thead th {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #166534;
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  tfoot th,
+  tfoot td {
+    border-bottom: 0;
+    background: rgba(34, 197, 94, 0.06);
+    color: #166534;
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+}
+
+:host-context(body.dark) .budget-table {
+  th,
+  td {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  tbody th {
+    color: #f1f5f9;
+  }
+
+  thead th {
+    background: rgba(34, 197, 94, 0.14);
+    color: #22c55e;
+  }
+
+  tfoot th,
+  tfoot td {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+  }
+}
+
+.type-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.type-needs {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+}
+
+.type-wants {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b4730a;
+}
+
+.type-savings {
+  background: rgba(59, 130, 246, 0.16);
+  color: #3b82f6;
+}
+
+/* ---------------- Knowledge check ---------------- */
+.quiz-option {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+:host-context(body.dark) .quiz-option {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
+}
+
+.quiz-selected {
+  border-color: #166534;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.quiz-correct {
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #0f766e;
+}
+
+.quiz-wrong {
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}

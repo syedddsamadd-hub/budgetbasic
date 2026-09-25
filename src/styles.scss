@@ -1,0 +1,246 @@
+/* ==========================================================================
+   BudgetBasics - Global Styles
+   Design system: Section 10 (colors 10.1, typography 10.2, animations 10.5,
+   card & button specs 10.6, spacing & breakpoints 10.7)
+   ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   10.1 Color palette exposed as CSS custom properties.
+   Used by animations / inline styles (e.g. var(--primary-light)).
+   -------------------------------------------------------------------------- */
+:root {
+  --primary: #166534;
+  --primary-light: #22c55e;
+  --primary-dark: #14532d;
+  --secondary: #f59e0b;
+  --accent: #3b82f6;
+  --success: #10b981;
+  --danger: #ef4444;
+
+  --page-light: #f9fafb;
+  --page-dark: #0f172a;
+  --card-light: #ffffff;
+  --card-dark: #1e293b;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-on-dark: #f1f5f9;
+  --border-light: #e5e7eb;
+
+  --navbar-height: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep section tops from hiding under the sticky navbar */
+  scroll-padding-top: calc(var(--navbar-height) + 16px);
+  /* No element should ever force horizontal scroll on the whole page */
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Global smooth colour transition for dark mode (10.5) */
+body {
+  margin: 0;
+  min-height: 100vh;
+  max-width: 100%;
+  /* Second guard against page-wide horizontal scroll (most visible on mobile).
+     NOTE: we do NOT use `hidden` here - overflow-x:hidden on body turns body into a
+     scroll container, which breaks the sticky navbar. `clip` blocks overflow the same
+     way but does not shrink scrolling/sticky behaviour. */
+  overflow-x: hidden; /* fallback for older browsers */
+  overflow-x: clip;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: always visible focus indicator (Section 11 / NFR)
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect users who prefer less motion (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-primary dark:text-ink-onDark;
+  }
+
+  a {
+    @apply text-primary dark:text-primary-light;
+  }
+}
+
+@layer components {
+  /* ---------------- Layout helpers (10.7) ---------------- */
+  .container-bb {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6;
+  }
+
+  /* Section vertical padding: py-16 (mobile) -> py-24 (desktop) */
+  .section-pad {
+    @apply py-16 md:py-24;
+  }
+
+  /* ---------------- Typography scale (10.2) ---------------- */
+  .h1-hero {
+    @apply font-heading text-[32px] font-bold leading-tight sm:text-[40px] lg:text-hero;
+  }
+
+  .h2-section {
+    @apply font-heading text-[24px] font-bold leading-tight sm:text-[28px] lg:text-section;
+  }
+
+  .h3-card {
+    @apply font-heading text-card font-semibold;
+  }
+
+  .body-text {
+    @apply font-body text-[15px] leading-relaxed md:text-body;
+  }
+
+  .caption-text {
+    @apply font-body text-caption text-ink-secondary dark:text-ink-onDark/70;
+  }
+
+  .btn-text {
+    @apply font-heading text-[15px] font-semibold md:text-btn;
+  }
+
+  /* ---------------- Card styling (10.6) ---------------- */
+  .bb-card {
+    @apply rounded-card border border-line bg-card-light p-6 shadow-card transition duration-[250ms] ease-out;
+    @apply dark:border-white/10 dark:bg-card-dark;
+  }
+
+  /* Card hover lift */
+  .bb-card-hover {
+    @apply hover:-translate-y-1.5 hover:shadow-card-hover;
+  }
+
+  /* ---------------- Buttons (10.6) ---------------- */
+  .bb-btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-btn px-6 py-3 text-center;
+    @apply btn-text transition duration-200 ease-out;
+  }
+
+  .bb-btn-primary {
+    @apply bb-btn bg-primary text-white hover:scale-105 hover:bg-primary-light;
+  }
+
+  .bb-btn-outline {
+    @apply bb-btn border-2 border-primary bg-transparent text-primary;
+    @apply hover:scale-105 hover:bg-primary hover:text-white;
+    @apply dark:border-primary-light dark:text-primary-light dark:hover:bg-primary-light dark:hover:text-page-dark;
+  }
+
+  /* Outline variant used on dark/green hero backgrounds */
+  .bb-btn-outline-light {
+    @apply bb-btn border-2 border-white bg-transparent text-white hover:scale-105 hover:bg-white hover:text-primary;
+  }
+
+  .bb-btn-white {
+    @apply bb-btn bg-white text-primary hover:scale-105 hover:bg-ink-onDark;
+  }
+
+  .bb-btn-secondary {
+    @apply bb-btn bg-secondary text-primary-dark hover:scale-105 hover:brightness-95;
+  }
+
+  /* ---------------- Form controls (10.6) ---------------- */
+  .bb-label {
+    @apply mb-1.5 block font-heading text-[14px] font-semibold text-ink dark:text-ink-onDark;
+  }
+
+  .bb-input {
+    @apply w-full rounded-input border border-[#d1d5db] bg-white px-4 py-2.5 text-[15px] text-ink;
+    @apply placeholder:text-ink-secondary/70;
+    @apply transition duration-200 ease-out;
+    @apply focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/15;
+    @apply dark:border-white/20 dark:bg-page-dark dark:text-ink-onDark dark:focus:border-primary-light dark:focus:ring-primary-light/20;
+  }
+
+  .bb-input.is-invalid {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  /* Validation error text: #ef4444, 13px, margin-top 4px */
+  .bb-error {
+    @apply mt-1 block font-body text-caption text-danger;
+  }
+
+  .bb-success-badge {
+    @apply inline-block rounded-full bg-[#d1fae5] px-3 py-1 font-body text-caption font-semibold text-success;
+  }
+
+  /* ---------------- Progress bar (10.6) ---------------- */
+  .bb-progress-track {
+    @apply h-3 w-full overflow-hidden rounded-full bg-[#e5e7eb] dark:bg-white/15;
+  }
+
+  .bb-progress-fill {
+    @apply h-full rounded-full;
+    background: linear-gradient(90deg, #22c55e, #166534);
+    transition: width 0.8s ease-out;
+  }
+
+  /* ---------------- Filter chips ---------------- */
+  .bb-chip {
+    @apply cursor-pointer rounded-full border border-line bg-card-light px-4 py-1.5 font-body text-caption;
+    @apply transition duration-200 ease-out hover:-translate-y-0.5 hover:border-primary hover:text-primary;
+    @apply dark:border-white/15 dark:bg-card-dark dark:text-ink-onDark;
+  }
+
+  .bb-chip.is-active {
+    @apply border-primary bg-primary text-white hover:text-white;
+  }
+
+  /* ---------------- Scroll reveal (10.5, Intersection Observer) ---------------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+    will-change: opacity, transform;
+  }
+
+  .reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------------- Route / page transition (10.5) ---------------- */
+  .page-fade {
+    animation: fade-in 0.25s ease-out both;
+  }
+
+  .educational-note {
+    @apply rounded-input border border-accent/30 bg-accent/5 px-4 py-3 font-body text-caption text-ink-secondary;
+    @apply dark:border-accent/40 dark:bg-accent/10 dark:text-ink-onDark/80;
+  }
+}

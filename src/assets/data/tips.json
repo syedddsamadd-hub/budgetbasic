@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "category": "Saving",
+    "title": "Save your money first",
+    "description": "Set aside savings before you spend."
+  },
+  {
+    "id": 2,
+    "category": "Budgeting",
+    "title": "Track small expenses",
+    "description": "Daily tea and snacks add up to a large amount."
+  },
+  {
+    "id": 3,
+    "category": "Goals",
+    "title": "Set small goals",
+    "description": "Break a big goal into small monthly steps."
+  },
+  {
+    "id": 4,
+    "category": "Expenses",
+    "title": "Review your subscriptions",
+    "description": "Cancel unused subscriptions and save money."
+  },
+  {
+    "id": 5,
+    "category": "Needs",
+    "title": "Before you spend, ask: Need or Want?",
+    "description": "Needs first, optional items later."
+  },
+  {
+    "id": 6,
+    "category": "Budgeting",
+    "title": "Start with the 50-30-20 rule",
+    "description": "50% of income to needs, 30% to wants and 20% to savings."
+  },
+  {
+    "id": 7,
+    "category": "Saving",
+    "title": "Automate your savings every month",
+    "description": "Set aside savings on the day you receive your allowance."
+  },
+  {
+    "id": 8,
+    "category": "Expenses",
+    "title": "The 24-hour rule",
+    "description": "Wait a day before any big purchase - it reduces impulse buying."
+  },
+  {
+    "id": 9,
+    "category": "Goals",
+    "title": "Build an emergency fund",
+    "description": "Save at least one month of expenses for small emergencies."
+  },
+  {
+    "id": 10,
+    "category": "Infographics",
+    "title": "Explore visual guides",
+    "description": "Understand needs vs wants and the budget cycle in the infographics gallery."
+  }
+]

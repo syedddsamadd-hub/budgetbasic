@@ -1,0 +1,211 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <!-- Breadcrumb -->
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Feedback</span>
+    </nav>
+
+    <header class="max-w-3xl" appScrollReveal>
+      <span class="eyebrow">Your opinion</span>
+      <h1 class="h2-section mt-2">Feedback</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        How did you find the website? Let us know with a rating and comments. This form runs only
+        in your browser - no data is saved or sent anywhere.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,620px)_1fr]">
+      <!-- ==================== Form ==================== -->
+      <form class="bb-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <!-- Name -->
+        <div>
+          <label class="bb-label" for="fb-name">
+            Name <span class="text-danger" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="fb-name"
+            type="text"
+            class="bb-input"
+            [class.is-invalid]="submitted && nameControl.invalid"
+            formControlName="name"
+            autocomplete="name"
+            placeholder="e.g. Ayesha"
+            [attr.aria-invalid]="submitted && nameControl.invalid"
+            aria-describedby="fb-name-error"
+          />
+          @if (submitted && nameControl.errors) {
+            <p id="fb-name-error" class="bb-error" role="alert">
+              @if (nameControl.errors['required']) {
+                Please enter your name
+              } @else if (nameControl.errors['blank']) {
+                Name cannot be only spaces
+              } @else if (nameControl.errors['minlength']) {
+                Name must be at least 2 characters
+              }
+            </p>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="mt-5">
+          <label class="bb-label" for="fb-email">
+            Email <span class="text-danger" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="fb-email"
+            type="email"
+            class="bb-input"
+            [class.is-invalid]="submitted && emailControl.invalid"
+            formControlName="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="e.g. ayesha@example.com"
+            [attr.aria-invalid]="submitted && emailControl.invalid"
+            aria-describedby="fb-email-help fb-email-error"
+          />
+          <p id="fb-email-help" class="caption-text mt-1">
+            Only the format is checked - no verification email is sent.
+          </p>
+          @if (submitted && emailControl.errors) {
+            <p id="fb-email-error" class="bb-error" role="alert">
+              @if (emailControl.errors['required']) {
+                Please enter your email address
+              } @else if (emailControl.errors['email']) {
+                Please enter a valid email address (e.g. name@example.com)
+              }
+            </p>
+          }
+        </div>
+
+        <!-- Rating -->
+        <fieldset class="mt-5 border-0 p-0">
+          <legend class="bb-label">
+            Rating <span class="text-danger" aria-hidden="true">*</span>
+          </legend>
+
+          <!--
+            Native radio inputs keep full keyboard support (arrow keys, roving
+            tab stop) for free. The gold fill is driven by Angular state instead
+            of CSS sibling selectors so the visual order can never desync.
+          -->
+          <div class="star-rating" (mouseleave)="clearHover()">
+            @for (star of stars; track star) {
+              <input
+                type="radio"
+                class="star-input"
+                [id]="'fb-star-' + star"
+                [value]="star"
+                formControlName="rating"
+                [attr.aria-describedby]="'fb-rating-help'"
+              />
+              <label
+                class="star-label"
+                [for]="'fb-star-' + star"
+                [class.is-filled]="star <= filledStars"
+                (mouseenter)="hoverRating = star"
+              >
+                <span aria-hidden="true">★</span>
+                <span class="sr-only">{{ star }} out of {{ maxRating }} stars</span>
+              </label>
+            }
+          </div>
+
+          <p id="fb-rating-help" class="caption-text mt-1">
+            @if (ratingControl.value) {
+              You selected {{ ratingControl.value }} out of {{ maxRating }}.
+            } @else {
+              Choose any star from 1 to 5 (arrow keys work with the keyboard too).
+            }
+          </p>
+
+          @if (submitted && ratingControl.errors) {
+            <p class="bb-error" role="alert">Please select a rating between 1 and 5</p>
+          }
+        </fieldset>
+
+        <!-- Comments -->
+        <div class="mt-5">
+          <label class="bb-label" for="fb-comments">
+            Comments <span class="text-danger" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="fb-comments"
+            rows="5"
+            class="bb-input"
+            [class.is-invalid]="submitted && commentsControl.invalid"
+            formControlName="comments"
+            placeholder="What did you like, and what could be better?"
+            [attr.aria-invalid]="submitted && commentsControl.invalid"
+            aria-describedby="fb-comments-help fb-comments-error"
+          ></textarea>
+          <p id="fb-comments-help" class="caption-text mt-1">
+            {{ commentsLength }} / {{ minCommentsLength }} characters minimum
+          </p>
+          @if (submitted && commentsControl.errors) {
+            <p id="fb-comments-error" class="bb-error" role="alert">
+              @if (commentsControl.errors['required']) {
+                Please write your comments
+              } @else if (commentsControl.errors['blank']) {
+                Comments cannot be only spaces
+              } @else if (commentsControl.errors['minlength']) {
+                Comments must be at least {{ minCommentsLength }} characters
+              }
+            </p>
+          }
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="submit" class="bb-btn-primary">Submit feedback</button>
+          <button type="button" class="bb-btn-outline" (click)="reset()">Clear form</button>
+        </div>
+
+        <!-- Confirmation -->
+        @if (confirmationMessage) {
+          <div class="success-banner mt-5" role="status" aria-live="polite">
+            <span class="success-tick" aria-hidden="true">✓</span>
+            <div>
+              <p class="success-title">{{ confirmationMessage }}</p>
+              <p class="caption-text mt-1">
+                Your feedback was not sent to any server and no data was saved.
+              </p>
+            </div>
+          </div>
+        }
+      </form>
+
+      <!-- ==================== Side info ==================== -->
+      <aside class="space-y-6">
+        <div class="bb-card privacy-card" appScrollReveal>
+          <span class="privacy-icon" aria-hidden="true">🔒</span>
+          <h2 class="h3-card mt-3">Privacy first</h2>
+          <ul class="privacy-list mt-4">
+            <li>The form is validated inside the browser only.</li>
+            <li>No HTTP request, no database, no email service.</li>
+            <li>The form resets itself after you submit.</li>
+            <li>Your entries disappear as soon as you refresh the page.</li>
+          </ul>
+        </div>
+
+        <div class="bb-card" appScrollReveal [revealDelay]="80">
+          <h2 class="h3-card">Tips for better feedback</h2>
+          <ul class="tips-list mt-4">
+            <li>Name the page where the problem occurred.</li>
+            <li>If a calculation looks wrong, share the numbers you used.</li>
+            <li>Mobile, tablet or desktop - which device you used.</li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a routerLink="/contact-us" class="bb-btn-outline">Contact instead</a>
+            <a routerLink="/sitemap" class="bb-btn-outline">Sitemap</a>
+          </div>
+        </div>
+
+        <p class="educational-note">
+          <strong>Educational only:</strong> Feedback data is not stored permanently, so please do
+          not use this form for urgent or personal financial questions.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>

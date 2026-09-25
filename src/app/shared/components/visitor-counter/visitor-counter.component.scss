@@ -1,0 +1,24 @@
+/* Designed for the dark surfaces it is used on (Home stats strip + footer). */
+.vc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.35rem 0.85rem;
+  color: #f1f5f9;
+  font-size: 13px;
+  line-height: 1;
+  backdrop-filter: blur(4px);
+}
+
+.vc-label {
+  opacity: 0.85;
+}
+
+.vc-count {
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}

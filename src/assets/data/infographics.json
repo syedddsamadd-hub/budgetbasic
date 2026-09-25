@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "topic": "Needs vs Wants",
+    "image": "assets/images/needs-wants.svg",
+    "caption": "A visual guide to essential and optional spending",
+    "altText": "Infographic comparing needs and wants categories with examples of each"
+  },
+  {
+    "id": 2,
+    "topic": "50-30-20 Rule",
+    "image": "assets/images/rule-50-30-20.svg",
+    "caption": "A visual of the income split (50% needs, 30% wants, 20% savings)",
+    "altText": "Pie chart showing the 50-30-20 budget rule split of monthly income"
+  },
+  {
+    "id": 3,
+    "topic": "Monthly Budget Cycle",
+    "image": "assets/images/monthly-budget-cycle.svg",
+    "caption": "The cycle from income to savings within a month",
+    "altText": "Circular diagram of a monthly budget cycle from income to savings"
+  },
+  {
+    "id": 4,
+    "topic": "Saving Challenges",
+    "image": "assets/images/saving-challenges.svg",
+    "caption": "Small saving challenges that build a habit",
+    "altText": "List infographic of small weekly saving challenges for students"
+  },
+  {
+    "id": 5,
+    "topic": "Needs vs Wants",
+    "image": "assets/images/decision-guide.svg",
+    "caption": "A decision guide to use before buying",
+    "altText": "Flow chart asking whether a purchase is essential now, yes prioritise, no it can wait"
+  },
+  {
+    "id": 6,
+    "topic": "50-30-20 Rule",
+    "image": "assets/images/sample-student-budget.svg",
+    "caption": "Sample student budget with 15,000 monthly income",
+    "altText": "Bar chart of a sample student monthly budget of 15000 rupees"
+  }
+]

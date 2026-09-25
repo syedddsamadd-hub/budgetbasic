@@ -1,0 +1,7 @@
+<span class="rtc" role="status" aria-label="Current date and time">
+  <span aria-hidden="true">🕒</span>
+  <time [attr.datetime]="now.toISOString()" class="rtc-value">
+    <span class="rtc-date">{{ dateText }}</span>
+    <span class="rtc-time">{{ timeText }}</span>
+  </time>
+</span>

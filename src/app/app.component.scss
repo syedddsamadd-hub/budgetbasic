@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: var(--page-light);
+  color: var(--text-primary);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+:host-context(body.dark) {
+  background-color: var(--page-dark);
+  color: var(--text-on-dark);
+}
+
+main {
+  display: block;
+  min-height: 60vh;
+}

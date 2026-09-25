@@ -1,0 +1,111 @@
+<section class="section-pad bg-page-light transition-colors duration-300 dark:bg-page-dark">
+  <div class="container-bb">
+    <nav class="caption-text mb-4" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">Search</span>
+    </nav>
+
+    <header class="max-w-3xl">
+      <span class="eyebrow">Search</span>
+      <h1 class="h2-section mt-2">Search Learning Content</h1>
+      <p class="body-text mt-3 text-ink-secondary dark:text-ink-onDark/70">
+        Find tips, money mistakes and infographics by keyword - such as saving, needs, expenses,
+        goals or budgeting.
+      </p>
+    </header>
+
+    <!-- ==================== Search + sort controls ==================== -->
+    <form class="bb-card mt-8" (ngSubmit)="submitSearch()" novalidate>
+      <div class="grid gap-5 md:grid-cols-[1fr_220px]">
+        <div>
+          <label class="bb-label" for="searchTerm">Search keyword</label>
+          <input
+            id="searchTerm"
+            type="search"
+            class="bb-input"
+            [formControl]="searchControl"
+            placeholder="e.g. saving, needs, overspending"
+            autocomplete="off"
+            aria-describedby="search-help"
+          />
+          <p id="search-help" class="caption-text mt-1">
+            Results filter as you type.
+          </p>
+        </div>
+
+        <div>
+          <label class="bb-label" for="sortMode">Sort by</label>
+          <select
+            id="sortMode"
+            class="bb-input"
+            [value]="(selectedSort$ | async) ?? 'newest'"
+            (change)="onSortChange($any($event.target).value)"
+          >
+            @for (option of sortOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Topic chips -->
+      <div class="mt-6" role="group" aria-label="Filter by topic">
+        <span class="bb-label">Topics</span>
+        <div class="flex flex-wrap gap-2">
+          @for (topic of (topics$ | async) ?? []; track topic) {
+            <button
+              type="button"
+              class="bb-chip"
+              [class.is-active]="(selectedTopic$ | async) === topic"
+              [attr.aria-pressed]="(selectedTopic$ | async) === topic"
+              (click)="selectTopic(topic)"
+            >
+              {{ topic }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" class="bb-btn-outline" (click)="clearSearch()">Clear filters</button>
+      </div>
+    </form>
+
+    <!-- ==================== Results ==================== -->
+    @if (results$ | async; as results) {
+      <p class="mt-8 font-body text-[14px] text-ink-secondary dark:text-ink-onDark/70" role="status">
+        {{ results.length }} {{ results.length === 1 ? 'result' : 'results' }} found
+      </p>
+
+      @if (results.length > 0) {
+        <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          @for (item of results; track item.source + '-' + item.id; let i = $index) {
+            <article class="bb-card bb-card-hover result-card" appScrollReveal [revealDelay]="i * 40">
+              <div class="flex items-center justify-between gap-3">
+                <span class="source-badge" [ngClass]="'source-' + item.source.toLowerCase()">
+                  {{ sourceLabel(item.source) }}
+                </span>
+                <span class="category-badge">{{ item.category }}</span>
+              </div>
+              <h2 class="h3-card mt-3">{{ item.title }}</h2>
+              <p class="mt-2 font-body text-[14px] leading-relaxed text-ink-secondary dark:text-ink-onDark/70">
+                {{ item.description }}
+              </p>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="bb-card empty-state mt-4" role="status">
+          <p class="text-4xl" aria-hidden="true">🔍</p>
+          <p class="body-text mt-3">
+            No matching content found. Try a different keyword.
+          </p>
+          <button type="button" class="bb-btn-primary mt-5" (click)="clearSearch()">
+            Show all content
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

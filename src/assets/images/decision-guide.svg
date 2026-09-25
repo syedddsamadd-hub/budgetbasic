@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Decision guide for essential purchases">
+  <rect width="480" height="300" rx="16" fill="#f9fafb"/>
+  <text x="240" y="42" text-anchor="middle" font-family="Poppins, Inter, sans-serif" font-size="22" font-weight="700" fill="#166534">Decision Guide</text>
+  <text x="240" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#6b7280">Ask this question before you buy</text>
+
+  <rect x="140" y="92" width="200" height="56" rx="12" fill="#3b82f6"/>
+  <text x="240" y="118" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Is it essential now?</text>
+  <text x="240" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#e5e7eb">A real need from a passing want</text>
+
+  <path d="M200 148 L120 190" stroke="#10b981" stroke-width="3" fill="none"/>
+  <path d="M280 148 L360 190" stroke="#ef4444" stroke-width="3" fill="none"/>
+  <text x="140" y="176" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#10b981">YES</text>
+  <text x="316" y="176" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#ef4444">NO</text>
+
+  <rect x="28" y="192" width="184" height="72" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+  <text x="120" y="220" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#10b981">Prioritise</text>
+  <text x="120" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6b7280">Make room in the budget</text>
+
+  <rect x="268" y="192" width="184" height="72" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="360" y="220" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#ef4444">It can wait</text>
+  <text x="360" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6b7280">Skip it and revisit it later</text>
+</svg>

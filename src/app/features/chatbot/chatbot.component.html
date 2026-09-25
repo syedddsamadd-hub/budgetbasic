@@ -1,0 +1,124 @@
+<!-- ==========================================================================
+     Global floating chatbot (Step 6). Rendered by AppComponent, so it is
+     available on every route without a dedicated route of its own.
+     ========================================================================== -->
+
+<!-- ==================== Slide-up panel ==================== -->
+@if (isOpen) {
+  <section
+    class="chat-panel"
+    role="dialog"
+    aria-label="BudgetBee chatbot"
+    [@chatbotSlideUp]
+    (keydown.escape)="onEscape($event)"
+  >
+    <!-- Header -->
+    <header class="chat-header">
+      <span class="chat-avatar" aria-hidden="true">🐝</span>
+
+      <div class="chat-header-text">
+        <h2 class="chat-title">BudgetBee</h2>
+        <p class="chat-engine" [title]="engineLabel">{{ engineLabel }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="chat-close"
+        (click)="close()"
+        aria-label="Close the chatbot"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+    </header>
+
+    <!-- Messages -->
+    <div
+      #messageList
+      class="chat-messages"
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions"
+      tabindex="0"
+      aria-label="Chat conversation"
+    >
+      @for (message of messages; track $index) {
+        <div class="chat-row" [class.chat-row-user]="message.sender === 'user'">
+          @if (message.sender === 'bot') {
+            <span class="bubble-avatar" aria-hidden="true">🐝</span>
+          }
+          <p class="chat-bubble" [class.chat-bubble-user]="message.sender === 'user'">
+            <span class="sr-only">
+              {{ message.sender === 'user' ? 'You said: ' : 'BudgetBee said: ' }}
+            </span>
+            {{ message.text }}
+          </p>
+        </div>
+      }
+
+      @if (isThinking) {
+        <div class="chat-row">
+          <span class="bubble-avatar" aria-hidden="true">🐝</span>
+          <p class="chat-bubble typing" aria-label="BudgetBee is typing">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </p>
+        </div>
+      }
+    </div>
+
+    <!-- Suggested questions -->
+    <div class="chat-suggestions" aria-label="Suggested questions">
+      @for (prompt of suggestedPrompts; track prompt) {
+        <button
+          type="button"
+          class="suggestion-chip"
+          [disabled]="isThinking"
+          (click)="askSuggested(prompt)"
+        >
+          {{ prompt }}
+        </button>
+      }
+    </div>
+
+    <!-- Input -->
+    <form class="chat-input-row" (ngSubmit)="send()" novalidate>
+      <label class="sr-only" for="chat-message-input">Type your question</label>
+      <input
+        #messageInput
+        id="chat-message-input"
+        type="text"
+        class="chat-input"
+        [formControl]="inputControl"
+        placeholder="Type your question..."
+        autocomplete="off"
+        maxlength="400"
+      />
+      <button
+        type="submit"
+        class="chat-send"
+        [disabled]="isThinking || inputControl.invalid"
+        aria-label="Send message"
+      >
+        <span aria-hidden="true">➤</span>
+      </button>
+    </form>
+
+    <p class="chat-disclaimer">{{ disclaimer }}</p>
+  </section>
+}
+
+<!-- ==================== Launcher button ==================== -->
+<button
+  type="button"
+  class="chat-launcher"
+  [class.is-open]="isOpen"
+  (click)="toggle()"
+  [attr.aria-expanded]="isOpen"
+  aria-controls="chatbot-panel"
+  aria-label="Open the BudgetBee chatbot assistant"
+  title="BudgetBee chatbot"
+>
+  <span class="launcher-pulse" aria-hidden="true"></span>
+  <span class="launcher-icon" aria-hidden="true">{{ isOpen ? '✕' : '🤖' }}</span>
+</button>

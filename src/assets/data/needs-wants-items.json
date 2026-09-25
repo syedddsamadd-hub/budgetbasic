@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "itemName": "Rent/Hostel",
+    "icon": "🏠",
+    "correctAnswer": "need",
+    "explanation": "A place to live is a need."
+  },
+  {
+    "id": 2,
+    "itemName": "Snacks",
+    "icon": "🍟",
+    "correctAnswer": "want",
+    "explanation": "Snacks are optional."
+  },
+  {
+    "id": 3,
+    "itemName": "Books",
+    "icon": "📚",
+    "correctAnswer": "need",
+    "explanation": "Study materials are a need."
+  },
+  {
+    "id": 4,
+    "itemName": "Streaming",
+    "icon": "📺",
+    "correctAnswer": "want",
+    "explanation": "Entertainment is optional."
+  },
+  {
+    "id": 5,
+    "itemName": "Transport",
+    "icon": "🚌",
+    "correctAnswer": "need",
+    "explanation": "Needed to get to university or work."
+  },
+  {
+    "id": 6,
+    "itemName": "Mobile Data Package",
+    "icon": "📱",
+    "correctAnswer": "need",
+    "explanation": "Needed for study and communication."
+  },
+  {
+    "id": 7,
+    "itemName": "New Fashion Sneakers",
+    "icon": "👟",
+    "correctAnswer": "want",
+    "explanation": "If your old shoes still work, new shoes are a want."
+  },
+  {
+    "id": 8,
+    "itemName": "Medicines",
+    "icon": "💊",
+    "correctAnswer": "need",
+    "explanation": "Health spending is always a need."
+  },
+  {
+    "id": 9,
+    "itemName": "Online Gaming Skins",
+    "icon": "🎮",
+    "correctAnswer": "want",
+    "explanation": "Cosmetic gaming items are only entertainment."
+  },
+  {
+    "id": 10,
+    "itemName": "University Fees",
+    "icon": "🎓",
+    "correctAnswer": "need",
+    "explanation": "Tuition fees are a need for your education."
+  }
+]
